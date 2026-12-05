@@ -165,10 +165,11 @@ let cfg={ends:new Date(Date.now()+7*864e5),reveal:new Date(Date.now()+14*864e5)}
 // ?demo = preview the results reveal with fake numbers · ?demo=open = preview voting
 const DEMO_OPEN=new URLSearchParams(location.search).get('demo')==='open';
 if(DEMO&&DEMO_OPEN){voters=1234;D.forEach((c,i)=>{c.noms.forEach(n=>{n.desc=i%3?null:'Short description of the nominee, shown on the card.';});});}
-else if(DEMO){voters=1234;cfg.ends=new Date(Date.now()-2e3);cfg.reveal=new Date(Date.now()-1e3);
+else if(DEMO){voters=1234;cfg.ends=new Date(Date.now()-2e3);cfg.reveal=new Date(Date.now()-1e3);cfg.resultsOn=true;
   D.forEach(c=>{counts[c.id]={};c.noms.forEach(n=>counts[c.id][n.id]=Math.floor(Math.random()*400)+5);});}
 
-const phase=()=>{const n=Date.now();return n<cfg.ends?(cfg.paused?'paused':'open'):n<cfg.reveal?'closed':'revealed';};
+// results show only when the organiser turns "Show results" on (admin) and voting has closed
+const phase=()=>{const n=Date.now();return n<cfg.ends?(cfg.paused?'paused':'open'):cfg.resultsOn?'revealed':'closed';};
 const fmt=d=>d.toLocaleString(lang==='ta'?'ta-IN':'en-GB',{dateStyle:'medium',timeStyle:'short'});
 try{if(localStorage.getItem('motion')==='off')document.documentElement.dataset.motion='off';}catch(e){}
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.motion==='off';
@@ -210,7 +211,7 @@ async function loadData(){
     ]);
     if(!vc.error)voters=vc.data;
     if(!pr.error){myPreds={};(pr.data||[]).forEach(r=>{myPreds[r.category_id]=r.nominee_id;});}
-    if(c.data){cfg.ends=new Date(c.data.voting_ends);cfg.reveal=new Date(c.data.reveal_at);cfg.paused=!!c.data.paused;cfg.announcement=c.data.announcement||'';cfg.consent=c.data.consent_version||'2026-10';cfg.predOn=c.data.predictions_enabled!==false;}
+    if(c.data){cfg.ends=new Date(c.data.voting_ends);cfg.reveal=new Date(c.data.reveal_at);cfg.paused=!!c.data.paused;cfg.announcement=c.data.announcement||'';cfg.consent=c.data.consent_version||'2026-10';cfg.predOn=c.data.predictions_enabled!==false;cfg.resultsOn=!!c.data.results_public;}
     if(!tt.error){counts={};(tt.data||[]).forEach(r=>{(counts[r.category_id]=counts[r.category_id]||{})[r.choice]=r.votes;});}
     if(!m.error){myChoices={};(m.data||[]).forEach(r=>{myChoices[r.category_id]=r.choice;});}
     loadFail=!okC||!!(c.error||m.error);

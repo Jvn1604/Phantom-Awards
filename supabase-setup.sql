@@ -881,3 +881,62 @@ alter table public.config alter column consent_version set default '2026-11';
 
 -- Show that it worked
 select consent_version from public.config where id = 1;
+
+-- =====================================================================
+-- 15) RESULTS SWITCH: winners stay hidden until the organiser turns "Show results" on
+--     (admin.html > Settings). The reveal date is only the planned date shown on the countdown.
+--     Results also need voting to be closed, so totals can never leak while people are voting.
+-- =====================================================================
+alter table public.config add column if not exists results_public boolean not null default false;
+
+create or replace function public.results_visible() returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select results_public and now() >= voting_ends from public.config where id = 1), false)
+$$;
+grant execute on function public.results_visible() to anon, authenticated;
+
+create or replace function public.get_totals()
+returns table (category_id text, choice text, votes int)
+language sql security definer set search_path = public as $$
+  select x.category_id, x.choice, sum(x.n)::int
+  from (select v.category_id, v.choice, count(*) n from public.votes v group by 1, 2
+        union all
+        select a.category_id, a.choice, a.votes from public.results_archive a) x
+  join public.categories c on c.id = x.category_id
+  where not c.hidden and public.results_visible()
+  group by x.category_id, x.choice
+$$;
+grant execute on function public.get_totals() to anon, authenticated;
+
+create or replace function public.get_leaderboard()
+returns table (pos int, name text, points int, correct int, total int, is_me boolean)
+language sql security definer set search_path = public, auth as $$
+  with tot as (select v.category_id, v.choice, count(*) c from public.votes v group by 1, 2),
+  mx  as (select category_id, max(c) m from tot group by 1),
+  win as (select t.category_id, t.choice from tot t join mx on mx.category_id = t.category_id and t.c = mx.m),
+  pr  as (
+    select p.voter_id, count(*)::int n, count(w.choice)::int ok
+    from public.predictions p
+    join public.categories c on c.id = p.category_id and not c.hidden
+    left join win w on w.category_id = p.category_id and w.choice = p.nominee_id
+    group by p.voter_id),
+  named as (
+    select pr.voter_id, pr.n, pr.ok,
+      coalesce(nullif(trim(split_part(coalesce(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name', ''), ' ', 1)), '')
+        || case when split_part(coalesce(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name', ''), ' ', 2) <> ''
+                then ' ' || left(split_part(coalesce(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name', ''), ' ', 2), 1) || '.'
+                else '' end, 'Player') as nm
+    from pr join auth.users u on u.id = pr.voter_id),
+  ranked as (select named.*, (rank() over (order by ok desc, n asc))::int rk from named)
+  select r.rk, r.nm, r.ok * 10, r.ok, r.n, (r.voter_id = auth.uid())
+  from ranked r
+  where public.results_visible() and (r.rk <= 20 or r.voter_id = auth.uid())
+  order by r.rk, r.nm
+$$;
+revoke execute on function public.get_leaderboard() from public, anon;
+grant execute on function public.get_leaderboard() to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- Show that it worked: results_public should be false until you turn it on in admin.html
+select results_public, voting_ends, reveal_at from public.config where id = 1;
