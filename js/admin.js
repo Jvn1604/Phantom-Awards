@@ -497,12 +497,19 @@ async function syncPics(){                         // fill missing pictures, lin
 }
 function mv(ic,label){const b=el('button','sm icon');b.append(icon(ic));b.setAttribute('aria-label',label);b.title=label;return b;}
 function chk(label,val){const l=el('label','chk');const i=el('input');i.type='checkbox';i.checked=!!val;l.append(i,label);return {l,i};}
+// Pictures linked from other websites usually block being copied into an image (CORS), so they
+// show as initials on fans' vote cards. Uploaded pictures (Supabase storage) always work.
+const isLinkedPic=u=>!!u&&!/\.supabase\.co\/storage\/v1\/object\/public\//.test(u);
 function editor(){
   const root=$('editor');root.innerHTML='';
+  const linked=[...new Set(CATS.flatMap(c=>c.noms.filter(n=>isLinkedPic(n.img)).map(n=>n.name)))];
+  if(linked.length){const w=el('div','card picwarn');w.append(icon('alert'),el('b',0,linked.length+' game'+(linked.length>1?'s use':' uses')+' a picture linked from another website. '),
+    el('span',0,'These show as initials on fans\' vote cards. Open the category and press Upload on each one (saving the picture as a file first). One upload updates every category with the same game: '+linked.join(', ')+'.'));root.append(w);}
   CATS.forEach((c,ci)=>{
     const d=el('details','cat');d.dataset.name=c.name.toLowerCase();d.open=openSet.has(c.id);
     d.ontoggle=()=>{if(d.open)openSet.add(c.id);else openSet.delete(c.id);};
-    d.append(el('summary',0,c.name+(c.hidden?'  · HIDDEN':'')+(c.closed?'  · CLOSED':'')+'  ('+c.noms.length+' nominees)'));
+    const nl=c.noms.filter(n=>isLinkedPic(n.img)).length;
+    d.append(el('summary',0,c.name+(c.hidden?'  · HIDDEN':'')+(c.closed?'  · CLOSED':'')+'  ('+c.noms.length+' nominees'+(nl?', '+nl+' linked picture'+(nl>1?'s':''):'')+')'));
     const body=el('div','body');
     const r=el('div','erow');
     const nm=el('input');nm.type='text';nm.value=c.name;nm.dataset.label='Category name';
@@ -535,7 +542,10 @@ function editor(){
         if(!confirm('Delete nominee "'+n.name+'" and its votes?'))return;
         await sb.rpc('admin_delete_votes',{scope:'nominee',target:n.id});
         db(sb.from('nominees').delete().eq('id',n.id),'Nominee deleted');};
-      row.append(th,name,url,lk,ds,file,upl,s2,u2,d2,x);body.append(row);
+      if(isLinkedPic(n.img)){upl.classList.add('gold');upl.title='Linked picture: upload it so it also shows on vote cards';}
+      row.append(th,name,url,lk,ds,file,upl,s2,u2,d2,x);
+      if(isLinkedPic(n.img))row.append(el('span','linknote','Linked picture: press Upload so it shows on vote cards'));
+      body.append(row);
     });
     const add=el('div','nom');
     const an=el('input','nm');an.type='text';an.placeholder='+ New nominee name';
