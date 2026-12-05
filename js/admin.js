@@ -312,10 +312,20 @@ function show(k){
 }
 
 // ---------- data ----------
+// The API returns at most 1000 rows per request, so read the voter list in pages.
+async function allVoters(){
+  const out=[],N=1000;
+  for(let from=0;;from+=N){
+    const r=await sb.rpc('admin_voters').order('voter_id').range(from,from+N-1);
+    if(r.error)return r;
+    out.push(...r.data);
+    if(r.data.length<N)return {data:out,error:null};
+  }
+}
 async function refresh(o){
   o=o||{};toast('Loading…');
   const [a,b,c,k,n,vt,cl]=await Promise.all([sb.rpc('admin_totals'),sb.rpc('admin_overview'),sb.from('config').select('*').eq('id',1).maybeSingle(),
-    sb.from('categories').select('*').order('sort'),sb.from('nominees').select('*').order('sort'),sb.rpc('admin_voters'),sb.from('collabs').select('*').order('sort')]);
+    sb.from('categories').select('*').order('sort'),sb.from('nominees').select('*').order('sort'),allVoters(),sb.from('collabs').select('*').order('sort')]);
   const err=a.error||b.error||k.error||n.error||vt.error||cl.error;
   if(err){toast('Error: '+dbErr(err)+' (did you run the latest supabase-setup.sql?)');return;}
   CATS=k.data.map(x=>({...x,noms:n.data.filter(m=>m.category_id===x.id).map(m=>({id:m.id,name:m.name,img:m.image_url,link:m.link_url,desc:m.description,sort:m.sort,category_id:m.category_id}))}));
