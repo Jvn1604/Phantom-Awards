@@ -571,6 +571,25 @@ function ring(done,total){
 
 // ---- home ----
 let homeFilter='all';
+// one colour pair per card (base, light); Game of the Year is first, so it is gold
+const ILL_COLORS=[['#f5c542','#fff1b8'],['#a855f7','#e9d5ff'],['#22d3ee','#cffafe'],['#f472b6','#fce7f3'],['#84cc16','#ecfccb'],['#fb923c','#ffedd5'],
+  ['#38bdf8','#e0f2fe'],['#f87171','#fee2e2'],['#2dd4bf','#ccfbf1'],['#e879f9','#fae8ff'],['#fbbf24','#fef3c7'],['#818cf8','#e0e7ff']];
+// Category illustration: the line icon drawn large with a colour gradient, a soft 3D shadow,
+// an orbit ring passing behind and in front of it, a ground shadow and sparkles. Decorative only.
+let illN=0;
+function illustration(name){
+  const id='ig'+(++illN),paths=icon(name).innerHTML,s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 140 110');s.setAttribute('class','illsvg');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');
+  const star=(x,y,r)=>'<path class="spk" d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z"/>';
+  s.innerHTML='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c1)"/></linearGradient></defs>'
+   +'<ellipse class="ish" cx="70" cy="98" rx="30" ry="5"/>'
+   +'<ellipse class="iorb back" cx="70" cy="56" rx="60" ry="16" transform="rotate(-10 70 56)"/>'
+   +'<g class="ico shadow" transform="translate(41 25) scale(2.6)" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths+'</g>'
+   +'<g class="ico main" transform="translate(38.8 22.8) scale(2.6)" fill="none" stroke="url(#'+id+')" stroke-linecap="round" stroke-linejoin="round">'+paths+'</g>'
+   +'<ellipse class="iorb front" cx="70" cy="56" rx="60" ry="16" transform="rotate(-10 70 56)" pathLength="100"/>'
+   +star(16,24,6)+star(124,30,4.5)+star(118,84,3.5)+star(22,80,3);
+  return s;
+}
 function home(){
   app.innerHTML='';app.append(header());
   const main=el('main');main.id='main';main.tabIndex=-1;banners(main);
@@ -595,17 +614,13 @@ function home(){
   if(acts.children.length)main.append(acts);
   const g=el('div','grid');
   D.forEach((c,i)=>{
-    // poster card: one big picture (winner > your pick > first nominee with a picture), number, name, ribbon
-    const mine=myChoices[c.id],voted=!!mine,a=el('a','tile poster'+(voted?' isdone':''));a.href='#/'+c.id;a.style.animationDelay=Math.min(i*25,600)+'ms';
+    // illustrated card: number, big colour illustration of the category, divider, title, your pick / winner
+    const mine=myChoices[c.id],voted=!!mine,a=el('a','tile ill'+(voted?' isdone':''));a.href='#/'+c.id;a.style.animationDelay=Math.min(i*25,600)+'ms';
+    const [c1,c2]=ILL_COLORS[i%ILL_COLORS.length];a.style.setProperty('--c1',c1);a.style.setProperty('--c2',c2);
     const w=p==='revealed'?winnerOf(c):null,pick=c.noms.find(n=>n.id===mine);
-    const hasPic=n=>n&&n.img&&safeUrl(n.img)!=='#';
-    const star=[w&&c.noms.find(n=>n.id===w.id),pick,...c.noms].find(hasPic);
-    const art=el('span','pph');art.setAttribute('aria-hidden','true');art.append(icon(catIcon(c.name)));a.append(art);
-    if(star){const im=el('img','pimg');im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();im.src=star.img;a.append(im);}
-    const shade=el('span','pgrad');shade.setAttribute('aria-hidden','true');a.append(shade);
     const num=el('span','pnum',String(i+1).padStart(2,'0'));num.setAttribute('aria-hidden','true');a.append(num);
     if(voted){const rb=el('span','pvote',t('voted'));rb.setAttribute('aria-hidden','true');a.append(rb);}
-    else{const ic=el('span','picon');ic.append(icon(catIcon(c.name)));a.append(ic);}
+    a.append(illustration(catIcon(c.name)),el('span','idiv'));
     const body=el('span','pbody'),tn=el('span','tn',c.name);tn.lang='en';body.append(tn);
     if(w){const wn=el('span','tw',w.name);wn.lang='en';body.append(wn);}
     else if(pick)body.append(el('span','tp',t('yourPick',{x:pick.name})));
