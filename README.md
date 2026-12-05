@@ -4,7 +4,7 @@ Fan-made game awards voting site for the **DePhantom தமிழ்** YouTube c
 
 **Vote:** https://jvn1604.github.io/Phantom-Awards/
 
-- 45 categories, Google sign-in, one vote per category
+- Dozens of categories, Google sign-in, one vote per category
 - Predictions game with a leaderboard, voter badges
 - Results sealed until the reveal, then a live reveal and an OBS overlay for streams
 - English and Tamil interface, light and dark themes, mobile-first
