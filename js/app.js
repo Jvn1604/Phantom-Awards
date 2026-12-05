@@ -595,19 +595,22 @@ function home(){
   if(acts.children.length)main.append(acts);
   const g=el('div','grid');
   D.forEach((c,i)=>{
-    const mine=myChoices[c.id],voted=!!mine,a=el('a','tile'+(voted?' isdone':''));a.href='#/'+c.id;a.style.animationDelay=Math.min(i*25,600)+'ms';
-    a.style.setProperty('--d',((i*370)%2400)+'ms');
-    // background collage of this category's nominee pictures (decorative)
-    const pics=c.noms.map(n=>n.img).filter(u=>u&&safeUrl(u)!=='#').slice(0,4);
-    if(pics.length){a.classList.add('art');const art=el('span','tart');art.setAttribute('aria-hidden','true');art.dataset.n=String(pics.length);
-      pics.forEach(u=>{const im=el('img');im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();im.src=u;art.append(im);});a.append(art);}
-    const b=el('span','tbadge');b.append(icon(catIcon(c.name)));
-    const tn=el('span','tn',c.name);tn.lang='en';a.append(b,tn);
-    const w=p==='revealed'?winnerOf(c):null;
-    if(w){const wn=el('span','tw',w.name);wn.lang='en';a.append(wn);}
-    else if(voted){const pk=(c.noms.find(n=>n.id===mine)||{}).name;if(pk)a.append(el('span','tp',t('yourPick',{x:pk})));}
-    if(voted){const d=el('span','done');d.append(icon('check'),el('span','sr',t('voted')));a.append(d);}
-    tilt(a);g.append(a);});
+    // poster card: one big picture (winner > your pick > first nominee with a picture), number, name, ribbon
+    const mine=myChoices[c.id],voted=!!mine,a=el('a','tile poster'+(voted?' isdone':''));a.href='#/'+c.id;a.style.animationDelay=Math.min(i*25,600)+'ms';
+    const w=p==='revealed'?winnerOf(c):null,pick=c.noms.find(n=>n.id===mine);
+    const hasPic=n=>n&&n.img&&safeUrl(n.img)!=='#';
+    const star=[w&&c.noms.find(n=>n.id===w.id),pick,...c.noms].find(hasPic);
+    const art=el('span','pph');art.setAttribute('aria-hidden','true');art.append(icon(catIcon(c.name)));a.append(art);
+    if(star){const im=el('img','pimg');im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();im.src=star.img;a.append(im);}
+    const shade=el('span','pgrad');shade.setAttribute('aria-hidden','true');a.append(shade);
+    const num=el('span','pnum',String(i+1).padStart(2,'0'));num.setAttribute('aria-hidden','true');a.append(num);
+    if(voted){const rb=el('span','pvote',t('voted'));rb.setAttribute('aria-hidden','true');a.append(rb);}
+    else{const ic=el('span','picon');ic.append(icon(catIcon(c.name)));a.append(ic);}
+    const body=el('span','pbody'),tn=el('span','tn',c.name);tn.lang='en';body.append(tn);
+    if(w){const wn=el('span','tw',w.name);wn.lang='en';body.append(wn);}
+    else if(pick)body.append(el('span','tp',t('yourPick',{x:pick.name})));
+    if(voted)body.append(el('span','sr',t('voted')));
+    a.append(body);tilt(a);g.append(a);});
   main.append(g);
   if(msgText){const m=el('div');m.id='msg';m.setAttribute('role','status');m.textContent=msgText;main.append(m);}
   main.append(aboutSection());
