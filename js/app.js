@@ -130,7 +130,7 @@ Object.assign(TXT.ta,{
  lbEmpty:'இன்னும் புள்ளிகள் இல்லை. முடிவுகள் வெளியான பின் பாருங்கள்.',lbSignIn:'முன்னணிப் பட்டியலைப் பார்க்க உள்நுழையுங்கள்.',
  errGeneric:'ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்யுங்கள்.',noServer:'வாக்கு சேவையகம் பதிலளிக்கவில்லை.',
  darkTheme:'இருண்ட தீம்',lightTheme:'வெளிர் தீம்',filter:'வடிகட்டு',catsNav:'பிரிவுகள்',
- dU:'நா',hU:'மணி',mU:'நிமி',sU:'வி',days:'நாட்கள்',hours:'மணி',minutes:'நிமிடங்கள்',player:'வீரர்',
+ dU:'நா',hU:'மணி',mU:'நிமி',sU:'வி',days:'நாட்கள்',hours:'மணிநேரம்',minutes:'நிமிடங்கள்',player:'வீரர்',
  pickFirst:'முதலில் ஒரு பரிந்துரையைத் தேர்ந்தெடுங்கள்.',yourPick:'உங்கள் தேர்வு: {x}',votedFor:'{x}-க்கு வாக்களித்தீர்கள். மாற்ற வேறொன்றைத் தேர்ந்தெடுங்கள்.',
  unsaved:'நீங்கள் {x}-ஐத் தேர்ந்தெடுத்தீர்கள், ஆனால் இன்னும் வாக்களிக்கவில்லை. "வாக்களி" அழுத்துங்கள், அல்லது வாக்களிக்காமல் செல்ல மீண்டும் அழுத்துங்கள்.',
  predSaved:'கணிப்பு சேமிக்கப்பட்டது. இது உங்கள் வாக்கு அல்ல.',timeout:'சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.',
@@ -138,7 +138,7 @@ Object.assign(TXT.ta,{
  allDone:'அனைத்துப் பிரிவுகளிலும் வாக்களித்துவிட்டீர்கள்! வாக்களிப்பு முடியும் வரை மாற்றலாம்.',
  deleted:'உங்கள் கணக்கும் தரவும் நீக்கப்பட்டன.',exit:'வெளியேறு',
  inApp:'இந்த ஆப்பில் Google உள்நுழைவு வேலை செய்யாது. உள்நுழைய இந்தப் பக்கத்தை Chrome அல்லது Safari-இல் திறங்கள்.',copyLink:'இணைப்பை நகலெடு',copied:'இணைப்பு நகலெடுக்கப்பட்டது',
- tickHint:'தொடர கட்டத்தைத் தேர்ந்தெடுங்கள் · Tick the box to continue'});
+ tickHint:'தொடர பெட்டியில் டிக் செய்யுங்கள் · Tick the box to continue'});
 
 const {C,el,makeClient,configured,safeUrl,maskEmail,icon,withIcon,catIcon}=PA;
 const CHANNEL_URL=safeUrl(C.CHANNEL_URL||'https://www.youtube.com/@ImDePhantom');
@@ -247,11 +247,14 @@ function ibtn(ic,label,fn,withLabel){const b=aria(el('button','ib'+(withLabel?''
 const curTheme=()=>document.documentElement.dataset.theme||'dark';
 function themeBtn(after){
   const light=curTheme()==='light';
-  return ibtn(light?'moon':'sun',light?t('darkTheme'):t('lightTheme'),()=>{const n=curTheme()==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}(after||route)();});
+  const b=ibtn(light?'moon':'sun',light?t('darkTheme'):t('lightTheme'),()=>{const n=curTheme()==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}(after||route)();refocus('theme');});
+  b.dataset.f='theme';return b;
 }
+// these buttons re-render the page; put focus back on the same button afterwards
+const refocus=f=>{const n=document.querySelector('[data-f="'+f+'"]');if(n)n.focus();};
 function langBtn(after){
-  const b=aria(el('button','ib',lang==='en'?'தமிழ்':'EN'),lang==='en'?'தமிழ் / Tamil':'English');b.lang=lang==='en'?'ta':'en';
-  b.onclick=()=>{setLang(lang==='en'?'ta':'en');(after||route)();};return b;
+  const b=aria(el('button','ib',lang==='en'?'தமிழ்':'EN'),lang==='en'?'தமிழ் / Tamil':'English');b.lang=lang==='en'?'ta':'en';b.dataset.f='lang';
+  b.onclick=()=>{setLang(lang==='en'?'ta':'en');(after||route)();refocus('lang');};return b;
 }
 // initials for cards without a picture; a leading number stays whole ("007 First Light" -> "007")
 const ini=n=>{const w=String(n).split(/\s+/).filter(Boolean);return /^\d/.test(w[0]||'')?w[0].slice(0,4):w.slice(0,2).map(x=>x[0]).join('').toUpperCase();};
@@ -449,9 +452,9 @@ function footer(){
   l.append(link('YouTube',CHANNEL_URL,'youtube'));
   if(hasDiscord)l.append(link('Discord',safeUrl(DISCORD_URL),'chat'));
   l.append(link(t('privacyL'),'privacy.html','shield'),link(t('termsL'),'terms.html','book'),link(t('contact'),'mailto:'+CONTACT,'chat'));
-  const off=document.documentElement.dataset.motion==='off',mb=el('button','mot');mb.setAttribute('aria-pressed',String(!off));
+  const off=document.documentElement.dataset.motion==='off',mb=el('button','mot');mb.setAttribute('aria-pressed',String(!off));mb.dataset.f='motion';
   mb.append(icon(off?'pause':'play'),el('span',0,t('motion')+': '+(off?t('off'):t('on'))));
-  mb.onclick=()=>{const o=document.documentElement.dataset.motion==='off';if(o)delete document.documentElement.dataset.motion;else document.documentElement.dataset.motion='off';try{localStorage.setItem('motion',o?'on':'off');}catch(e){}route();};
+  mb.onclick=()=>{const o=document.documentElement.dataset.motion==='off';if(o)delete document.documentElement.dataset.motion;else document.documentElement.dataset.motion='off';try{localStorage.setItem('motion',o?'on':'off');}catch(e){}route();refocus('motion');};
   l.append(mb);f.append(l,el('div',0,t('fanMade')));
   return f;
 }
@@ -563,6 +566,9 @@ function cat(c){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{pi.style.width=(D.length?done*100/D.length:0)+'%';}));
   pos.append(el('span',0,t('catn')+' '+(idx+1)+' / '+D.length),pb,el('span',0,done+'/'+D.length+' '+t('voted')));
   top.append(bk,pos);main.append(top);
+  // the back link and the logo also warn about an unsaved pick
+  bk.onclick=e=>{e.preventDefault();leave('#/');};
+  const brand=app.querySelector('.brand');if(brand)brand.onclick=e=>{e.preventDefault();leave('#/');};
   const hd=el('div','chd'),ci=el('div','cicon'),h1=el('h1',0,c.name);h1.lang='en';ci.append(icon(catIcon(c.name)));hd.append(ci,h1);main.append(hd);
   const stIc=p==='revealed'?'trophy':p==='paused'?'pause':p==='closed'||c.closed?'lock':voted?'check':'vote';
   main.append(withIcon('p','status',stIc,p==='revealed'?t('revealed'):p==='paused'?t('paused'):p==='closed'?t('closed'):c.closed?t('catclosed'):voted?t('changeok'):t('pick')));

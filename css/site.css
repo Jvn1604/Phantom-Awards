@@ -492,3 +492,4 @@ button.toast{cursor:pointer;font:inherit}
 @media (min-width:641px){.toast{top:20px;bottom:auto;animation-name:toastTop}}
 @keyframes toastTop{0%{opacity:0;transform:translate(-50%,-14px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
 .toast.err{animation:none;opacity:1;transform:translateX(-50%)}
+.hero{overflow-x:clip}
