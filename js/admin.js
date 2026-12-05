@@ -262,6 +262,9 @@ function shell(){
   </section>
 
   <section class="tab" id="t-set">
+   <div class="card rsw"><h2>Show results</h2>
+    <label class="chk big"><input type="checkbox" id="rp"> <span><b>Show the winners to everyone</b><br><span class="note">Off = results stay hidden, even after voting closes and after the reveal date. Turn it on when you are ready (for example live on stream). Results only appear once voting is closed.</span></span></label>
+    <p id="rpst" class="note"></p></div>
    <div class="card"><h2>Voting switches</h2><p id="phase"></p>
     <label class="chk" style="font-size:16px;color:var(--text)"><input type="checkbox" id="pz"> Pause voting for everyone (fans see "Voting is paused")</label>
     <br><label class="chk" style="font-size:16px;color:var(--text);margin-top:10px"><input type="checkbox" id="pe"> Predictions game on (Predict buttons, leaderboard, Fortune Teller badge)</label></div>
@@ -275,7 +278,7 @@ function shell(){
     <div class="row"><input id="ann" placeholder="e.g. Voting closes Sunday 11:59 PM!" style="flex:1;min-width:220px"><button id="annsv" class="gold">Save</button><button id="anncl">Clear</button></div></div>
    <div class="card"><h2>Event dates</h2>
     <label class="row">Voting closes <input type="datetime-local" id="ends"></label><br>
-    <label class="row">Results reveal <input type="datetime-local" id="rev"></label><br>
+    <label class="row">Planned reveal (countdown only) <input type="datetime-local" id="rev"></label><br>
     <div class="row"><button id="sv" class="gold">Save dates</button><button id="now">Reveal results now</button><button id="cl">Close voting now</button></div>
     <p id="cfgmsg" class="note"></p></div>
   </section>`;
@@ -305,10 +308,14 @@ function shell(){
   $('mscope').onchange=modTargets;$('mdel').onclick=delVotes;
   $('ppb').onclick=async()=>{if($('ppc').value.trim()!=='PURGE'){$('ppr').textContent='Type PURGE in the box first.';return;}
     const r=await sb.rpc('admin_purge_voter_data');$('ppr').textContent=r.error?'Error: '+dbErr(r.error):'Done. '+r.data+' voter accounts deleted; totals kept.';if(!r.error){$('ppc').value='';refresh({editor:false});}};
+  $('rp').onchange=e=>{const on=e.target.checked;
+    if(on&&!confirm(votingOpen()?'Voting is still open. Results will appear as soon as voting closes. Turn on Show results?':'Show the winners to everyone right now?')){e.target.checked=false;return;}
+    if(!on&&!confirm('Hide the results from everyone again?')){e.target.checked=true;return;}
+    saveCfg({results_public:on});};
   $('pz').onchange=e=>saveCfg({paused:e.target.checked});
   $('pe').onchange=e=>saveCfg({predictions_enabled:e.target.checked});
   $('sv').onclick=()=>saveCfg({voting_ends:iso($('ends').value),reveal_at:iso($('rev').value)});
-  $('now').onclick=()=>{if(confirm('Reveal all results to everyone right now? Fans will see the winners immediately.'))saveCfg({reveal_at:new Date().toISOString()});};
+  $('now').onclick=()=>{const open=votingOpen();if(confirm(open?'Close voting AND show the winners to everyone right now?':'Show the winners to everyone right now?')){const u={results_public:true,reveal_at:new Date().toISOString()};if(open)u.voting_ends=u.reveal_at;saveCfg(u);}};
   $('cl').onclick=()=>{if(confirm('Close voting for everyone right now? Fans can no longer vote or change votes.'))saveCfg({voting_ends:new Date().toISOString()});};
 }
 function show(k){
@@ -735,9 +742,12 @@ const loc=i=>{const d=new Date(i);return new Date(d-d.getTimezoneOffset()*6e4).t
 function cfgView(){
   if(!cfg)return;
   $('ends').value=loc(cfg.voting_ends);$('rev').value=loc(cfg.reveal_at);$('pz').checked=!!cfg.paused;$('pe').checked=cfg.predictions_enabled!==false;$('ann').value=cfg.announcement||'';
-  const n=Date.now(),p=n<new Date(cfg.voting_ends)?(cfg.paused?'Voting is paused':'Voting is open'):n<new Date(cfg.reveal_at)?'Voting is closed, results hidden':'Results are live';
+  $('rp').checked=!!cfg.results_public;
+  const p=votingOpen()?(cfg.paused?'Voting is paused':'Voting is open'):cfg.results_public?'Results are live':'Voting is closed, results hidden';
   $('phase').textContent='';$('phase').append(el('span','pill',p));
+  $('rpst').textContent=cfg.results_public?(votingOpen()?'On: results will appear when voting closes.':'On: fans can see the winners now.'):'Off: results are hidden from fans.';
 }
+const votingOpen=()=>!!cfg&&Date.now()<new Date(cfg.voting_ends).getTime();
 async function saveCfg(u){
   Object.keys(u).forEach(k=>u[k]===undefined&&delete u[k]);
   const {error}=await sb.from('config').update(u).eq('id',1);
