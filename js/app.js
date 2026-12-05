@@ -433,7 +433,9 @@ async function drawVoteCard(){
     const im=imgs[i];
     if(im){const k=Math.max(T/im.width,T/im.height),dw=im.width*k,dh=im.height*k;x.drawImage(im,cx+(T-dw)/2,cy+(T-dh)/2,dw,dh);}
     else{const gg=x.createLinearGradient(cx,cy,cx+T,cy+T);gg.addColorStop(0,'#3b1578');gg.addColorStop(1,'#12092a');x.fillStyle=gg;x.fillRect(cx,cy,T,T);
-      x.fillStyle='#d8b4fe';x.font='700 26px Cinzel,Georgia,serif';x.textAlign='center';x.fillText(ini(p.n.name),cx+T/2,cy+T/2+9);x.textAlign='left';}
+      // initials shrink to fit the square (e.g. "2XKO", "007")
+      const it=ini(p.n.name);let fs=26;x.font='700 '+fs+'px Cinzel,Georgia,serif';while(fs>14&&x.measureText(it).width>T-14){fs-=2;x.font='700 '+fs+'px Cinzel,Georgia,serif';}
+      x.fillStyle='#d8b4fe';x.textAlign='center';x.fillText(it,cx+T/2,cy+T/2+fs*.35);x.textAlign='left';}
     x.restore();x.strokeStyle='rgba(168,85,247,.55)';x.lineWidth=1.5;rr(cx,cy,T,T,12);x.stroke();
     const tx=cx+T+18,tw=COLW-T-18;
     x.fillStyle='#a99fcc';x.font='600 15px Inter,sans-serif';x.fillText(wrapText(x,p.c.name.toUpperCase(),tw,1)[0],tx,cy+20);
