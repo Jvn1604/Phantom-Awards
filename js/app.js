@@ -139,6 +139,11 @@ Object.assign(TXT.ta,{
  deleted:'உங்கள் கணக்கும் தரவும் நீக்கப்பட்டன.',exit:'வெளியேறு',
  inApp:'இந்த ஆப்பில் Google உள்நுழைவு வேலை செய்யாது. உள்நுழைய இந்தப் பக்கத்தை Chrome அல்லது Safari-இல் திறங்கள்.',copyLink:'இணைப்பை நகலெடு',copied:'இணைப்பு நகலெடுக்கப்பட்டது',
  tickHint:'தொடர பெட்டியில் டிக் செய்யுங்கள் · Tick the box to continue'});
+// My vote card
+Object.assign(TXT.en,{voteCard:'My vote card',vcSub:'All your picks in one image. Save it or share it.',vcNone:'Vote in at least one category to get your card.',
+ dlImage:'Download image',share:'Share',getCard:'Get your vote card',allDone:'All done! You voted in every category. Tap here to get your vote card.'});
+Object.assign(TXT.ta,{voteCard:'என் வாக்கு அட்டை',vcSub:'உங்கள் தேர்வுகள் அனைத்தும் ஒரே படத்தில். சேமியுங்கள் அல்லது பகிருங்கள்.',vcNone:'அட்டையைப் பெற குறைந்தது ஒரு பிரிவில் வாக்களியுங்கள்.',
+ dlImage:'படத்தைப் பதிவிறக்கு',share:'பகிர்',getCard:'உங்கள் வாக்கு அட்டையைப் பெறுங்கள்',allDone:'அனைத்துப் பிரிவுகளிலும் வாக்களித்துவிட்டீர்கள்! உங்கள் வாக்கு அட்டையைப் பெற இங்கே தட்டுங்கள்.'});
 
 const {C,el,makeClient,configured,safeUrl,maskEmail,icon,withIcon,catIcon}=PA;
 const CHANNEL_URL=safeUrl(C.CHANNEL_URL||'https://www.youtube.com/@ImDePhantom');
@@ -257,7 +262,7 @@ function langBtn(after){
   b.onclick=()=>{setLang(lang==='en'?'ta':'en');(after||route)();refocus('lang');};return b;
 }
 // initials for cards without a picture; a leading number stays whole ("007 First Light" -> "007")
-const ini=n=>{const w=String(n).split(/\s+/).filter(Boolean);return /^\d/.test(w[0]||'')?w[0].slice(0,4):w.slice(0,2).map(x=>x[0]).join('').toUpperCase();};
+const ini=n=>{const w=String(n).replace(/[^\p{L}\p{N}\s]/gu,'').split(/\s+/).filter(Boolean);return /^\d/.test(w[0]||'')?w[0].slice(0,4):w.slice(0,2).map(x=>x[0]).join('').toUpperCase();};
 function initials(n){const s=el('span','ini',ini(n));s.setAttribute('aria-hidden','true');return s;}
 function medal(pos){const m=el('span','medal m'+pos);const v=el('span',0,String(pos));v.setAttribute('aria-hidden','true');m.append(v,el('span','sr','#'+pos));return m;}
 
@@ -282,6 +287,7 @@ function userChip(){
   const soundItem=()=>item(sOn()?'volume':'mute',t('sound'),b=>{try{localStorage.setItem('sfx',sOn()?'0':'1');}catch(er){}b.replaceWith(soundItem());sfx('tick');},sOn()?t('on'):t('off'));
   menu.append(
     item('award',t('badges'),()=>{setOpen(false);openBadges();},bl.filter(b=>b.earned).length+'/'+bl.length),
+    item('image',t('voteCard'),()=>{setOpen(false);openVoteCard();},Object.keys(myChoices).length+'/'+D.length),
     soundItem(),
     item('download',t('dlData'),async()=>{const r=await sb.rpc('export_my_data');if(r.error){toast(t('errGeneric'),null,'alert');return;}
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r.data,null,2)],{type:'application/json'}));a.download='phantom-awards-my-data.json';a.click();}),
@@ -394,6 +400,64 @@ function openBadges(){
     const pb=el('div','pbar'),pi=el('i');pi.style.width=Math.min(100,b.need?b.have*100/b.need:0)+'%';pb.append(pi);inf.append(pb);
     r.append(bi,inf,el('b',0,b.earned?'✓':Math.min(b.have,b.need)+'/'+b.need));box.append(r);
   });
+}
+
+// ---- my vote card: a shareable image of your picks ----
+// Pictures load with CORS so the canvas stays exportable; a picture that refuses CORS falls back to initials.
+function loadPic(u){return new Promise(r=>{if(!u||(u!==LOGO&&safeUrl(u)==='#'))return r(null);const i=new Image();if(u!==LOGO)i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u;setTimeout(()=>r(null),8000);});}
+function wrapText(x,s,max,lines){const out=[];let cur='';String(s).split(/\s+/).forEach(w=>{const tt=cur?cur+' '+w:w;if(x.measureText(tt).width>max&&cur){out.push(cur);cur=w;}else cur=tt;});if(cur)out.push(cur);
+  if(out.length>lines){out.length=lines;out[lines-1]=out[lines-1].replace(/\s*\S*$/,'')+'…';}return out;}
+async function drawVoteCard(){
+  const picks=D.filter(c=>myChoices[c.id]).map(c=>({c,n:c.noms.find(n=>n.id===myChoices[c.id])})).filter(p=>p.n);
+  if(document.fonts)try{await Promise.all(['700 64px Cinzel','700 24px Inter','600 15px Inter','600 20px "Noto Sans Tamil"'].map(f=>document.fonts.load(f)));}catch(e){}
+  const W=1080,P=64,GAP=40,COLW=(W-P*2-GAP)/2,ROW=104,rows=Math.ceil(picks.length/2),TOP=360,H=TOP+rows*ROW+150;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1f0b42');g.addColorStop(.45,'#0b0614');g.addColorStop(1,'#050507');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W*.82,110,20,W*.82,110,640);g.addColorStop(0,'rgba(168,85,247,.38)');g.addColorStop(1,'rgba(168,85,247,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();};
+  // header: logo, event name, title, who + how many
+  const logo=await loadPic(LOGO);
+  if(logo){x.save();x.beginPath();x.arc(P+48,P+48,48,0,7);x.clip();x.drawImage(logo,P,P,96,96);x.restore();x.strokeStyle='#f5c542';x.lineWidth=3;x.beginPath();x.arc(P+48,P+48,50,0,7);x.stroke();}
+  x.textBaseline='alphabetic';x.textAlign='left';
+  x.fillStyle='#f5c542';x.font='700 24px Inter,sans-serif';x.fillText('PHANTOM AWARDS 2026',P+124,P+42);
+  x.fillStyle='#c4b5fd';x.font='600 20px Inter,"Noto Sans Tamil",sans-serif';x.fillText('DePhantom தமிழ்',P+124,P+76);
+  x.fillStyle='#ffffff';x.font='700 64px Cinzel,Georgia,serif';x.fillText('MY VOTE CARD',P,P+200);
+  const md=(user&&user.user_metadata)||{},first=String(md.full_name||md.name||'').split(' ')[0];
+  x.fillStyle='#a99fcc';x.font='500 22px Inter,sans-serif';x.fillText((first?first+'  ·  ':'')+picks.length+' / '+D.length+' categories',P,P+240);
+  g=x.createLinearGradient(P,0,W-P,0);g.addColorStop(0,'rgba(245,197,66,.9)');g.addColorStop(1,'rgba(245,197,66,0)');x.fillStyle=g;x.fillRect(P,TOP-34,W-P*2,2);
+  // picks: two columns, filled top to bottom like a ballot
+  const imgs=await Promise.all(picks.map(p=>loadPic(p.n.img)));
+  picks.forEach((p,i)=>{
+    const col=i<rows?0:1,row=col?i-rows:i,cx=P+col*(COLW+GAP),cy=TOP+row*ROW,T=72;
+    x.save();rr(cx,cy,T,T,12);x.clip();
+    const im=imgs[i];
+    if(im){const k=Math.max(T/im.width,T/im.height),dw=im.width*k,dh=im.height*k;x.drawImage(im,cx+(T-dw)/2,cy+(T-dh)/2,dw,dh);}
+    else{const gg=x.createLinearGradient(cx,cy,cx+T,cy+T);gg.addColorStop(0,'#3b1578');gg.addColorStop(1,'#12092a');x.fillStyle=gg;x.fillRect(cx,cy,T,T);
+      x.fillStyle='#d8b4fe';x.font='700 26px Cinzel,Georgia,serif';x.textAlign='center';x.fillText(ini(p.n.name),cx+T/2,cy+T/2+9);x.textAlign='left';}
+    x.restore();x.strokeStyle='rgba(168,85,247,.55)';x.lineWidth=1.5;rr(cx,cy,T,T,12);x.stroke();
+    const tx=cx+T+18,tw=COLW-T-18;
+    x.fillStyle='#a99fcc';x.font='600 15px Inter,sans-serif';x.fillText(wrapText(x,p.c.name.toUpperCase(),tw,1)[0],tx,cy+20);
+    x.fillStyle='#ffffff';x.font='700 24px Inter,sans-serif';
+    wrapText(x,p.n.name.toUpperCase(),tw,2).forEach((l,k)=>x.fillText(l,tx,cy+50+k*28));
+  });
+  // footer
+  const fy=H-78;x.fillStyle='rgba(168,85,247,.35)';x.fillRect(P,fy-34,W-P*2,1);
+  x.fillStyle='#cbbcf0';x.font='500 20px Inter,sans-serif';x.fillText('Vote at jvn1604.github.io/Phantom-Awards',P,fy);
+  x.fillStyle='#f5c542';x.font='700 22px Inter,sans-serif';x.textAlign='right';x.fillText('#PhantomAwards2026',W-P,fy);x.textAlign='left';
+  return cv;
+}
+async function openVoteCard(){
+  const {box}=modal(t('voteCard'),t('vcSub'));
+  if(!Object.keys(myChoices).length){box.append(el('p','sub',t('vcNone')));return;}
+  const st=el('p','sub',t('loading')+'…');box.append(st);
+  let blob=null;try{blob=await new Promise(r=>drawVoteCard().then(cv=>cv.toBlob(r,'image/png')).catch(()=>r(null)));}catch(e){}
+  st.remove();
+  if(!blob){box.append(el('p','sub',t('errGeneric')));return;}
+  const name='phantom-awards-2026-vote-card.png',url=URL.createObjectURL(blob),im=el('img','vcard');im.src=url;im.alt=t('voteCard');
+  const row=el('div','vcrow'),dl=withIcon('a','vote','download',t('dlImage'));dl.href=url;dl.download=name;row.append(dl);
+  const file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){const sh=withIcon('button','navb','share',t('share'));sh.onclick=()=>navigator.share({files:[file],title:'Phantom Awards 2026',text:'#PhantomAwards2026'}).catch(()=>{});row.append(sh);}
+  box.append(im,row);say(t('voteCard'));
 }
 
 // ---- collabs ----
@@ -513,6 +577,7 @@ function home(){
   if(p==='revealed'){const a=withIcon('a','live','play',t('live'));a.href='#/reveal';main.append(a);
     if(done){const hit=D.filter(c=>{const w=winnerOf(c);return w&&myChoices[c.id]===w.id;}).length;
       main.append(el('p','sub',t('match',{a:hit,b:done})));}}
+  else if(D.length&&done>=D.length){const vc=withIcon('button','live','image',t('getCard'));vc.onclick=openVoteCard;main.append(vc);}
   const tools=el('div','tools'),sw=el('label','search'),q=el('input');
   q.type='search';q.placeholder=t('search');q.setAttribute('aria-label',t('search'));q.autocomplete='off';sw.append(icon('search'),q);
   const chips=el('div','seg-ctl');chips.setAttribute('role','group');chips.setAttribute('aria-label',t('filter'));
@@ -523,6 +588,7 @@ function home(){
   const chipb=(ic,label,cls,fn)=>{const b=aria(el('button','chipb'+(cls?' '+cls:'')),label);b.append(icon(ic),el('span','lbl',label));b.onclick=fn;return b;};
   tools.append(sw,chips,chipb('shuffle',t('surprise'),'gold',()=>{const pool=D.filter(c=>!c.closed&&(p!=='open'||!myChoices[c.id]));const c=(pool.length?pool:D)[Math.floor(Math.random()*(pool.length||D.length))];if(c)location.hash='#/'+c.id;}));
   if(cfg.predOn!==false)tools.append(chipb('chart',t('lb'),0,openLeaderboard));
+  if(done)tools.append(chipb('image',t('voteCard'),0,openVoteCard));
   main.append(tools);
   const g=el('div','grid'),empty=el('p','empty',t('noMatch'));empty.hidden=true;
   D.forEach((c,i)=>{
@@ -599,7 +665,7 @@ function cat(c){
   const choose=(nm,e)=>{pending=nm.id;warned=false;sfx('tick');paintSel();say(t('yourPick',{x:nm.name}));if(e&&e.clientX)burst(e.clientX,e.clientY);};
   // leaving with an unsaved pick: warn once, a second try leaves
   const leave=href=>{if(pending&&pending!==voted&&!warned){warned=true;amsg.className='actmsg warn';amsg.textContent=t('unsaved',{x:nm_(pending)});say(amsg.textContent);act.classList.remove('flash');void act.offsetWidth;act.classList.add('flash');return;}
-    if(home_&&voted&&!D.some(x=>!myChoices[x.id]&&!x.closed))toast(t('allDone'),null,'trophy');location.hash=href;};
+    if(home_&&voted&&!D.some(x=>!myChoices[x.id]&&!x.closed))toast(t('allDone'),openVoteCard,'trophy');location.hash=href;};
   const noms=p==='revealed'?[...c.noms].sort((a,b)=>(cc[b.id]||0)-(cc[a.id]||0)):c.noms;
   noms.forEach((nm,i)=>{
     const x=el('div','g'+(open?' can':'')+(voted===nm.id?' voted':'')+(w&&w.id===nm.id?' win':'')+(justVoted===c.id&&voted===nm.id?' pop':''));
