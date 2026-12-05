@@ -144,6 +144,8 @@ Object.assign(TXT.en,{voteCard:'My vote card',vcSub:'All your picks in one image
  dlImage:'Download image',share:'Share',getCard:'Get your vote card',allDone:'All done! You voted in every category. Tap here to get your vote card.'});
 Object.assign(TXT.ta,{voteCard:'என் வாக்கு அட்டை',vcSub:'உங்கள் தேர்வுகள் அனைத்தும் ஒரே படத்தில். சேமியுங்கள் அல்லது பகிருங்கள்.',vcNone:'அட்டையைப் பெற குறைந்தது ஒரு பிரிவில் வாக்களியுங்கள்.',
  dlImage:'படத்தைப் பதிவிறக்கு',share:'பகிர்',getCard:'உங்கள் வாக்கு அட்டையைப் பெறுங்கள்',allDone:'அனைத்துப் பிரிவுகளிலும் வாக்களித்துவிட்டீர்கள்! உங்கள் வாக்கு அட்டையைப் பெற இங்கே தட்டுங்கள்.'});
+Object.assign(TXT.en,{startVote:'Start voting',contVote:'Continue voting ({n} left)'});
+Object.assign(TXT.ta,{startVote:'வாக்களிக்கத் தொடங்குங்கள்',contVote:'வாக்களிப்பைத் தொடருங்கள் (இன்னும் {n})'});
 
 const {C,el,makeClient,configured,safeUrl,maskEmail,icon,withIcon,catIcon}=PA;
 const CHANNEL_URL=safeUrl(C.CHANNEL_URL||'https://www.youtube.com/@ImDePhantom');
@@ -580,33 +582,33 @@ function home(){
   if(p==='revealed'){const a=withIcon('a','live','play',t('live'));a.href='#/reveal';main.append(a);
     if(done){const hit=D.filter(c=>{const w=winnerOf(c);return w&&myChoices[c.id]===w.id;}).length;
       main.append(el('p','sub',t('match',{a:hit,b:done})));}}
-  else if(D.length&&done>=D.length){const vc=withIcon('button','live','image',t('getCard'));vc.onclick=openVoteCard;main.append(vc);}
-  const tools=el('div','tools'),sw=el('label','search'),q=el('input');
-  q.type='search';q.placeholder=t('search');q.setAttribute('aria-label',t('search'));q.autocomplete='off';sw.append(icon('search'),q);
-  const chips=el('div','seg-ctl');chips.setAttribute('role','group');chips.setAttribute('aria-label',t('filter'));
-  const todo=D.filter(c=>!myChoices[c.id]).length;
-  [['all',t('fAll')],['todo',t('fTodo')+(p==='open'&&todo?' ('+todo+')':'')],['done',t('fDone')]].forEach(([k,l])=>{
-    const b=el('button',0,l);b.setAttribute('aria-pressed',String(homeFilter===k));
-    b.onclick=()=>{homeFilter=k;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();};chips.append(b);});
+  // one row of actions: Continue voting (or the vote card when finished), vote card, leaderboard
+  const acts=el('div','hacts'),allDone=D.length&&done>=D.length;
   const chipb=(ic,label,cls,fn)=>{const b=aria(el('button','chipb'+(cls?' '+cls:'')),label);b.append(icon(ic),el('span','lbl',label));b.onclick=fn;return b;};
-  tools.append(sw,chips,chipb('shuffle',t('surprise'),'gold',()=>{const pool=D.filter(c=>!c.closed&&(p!=='open'||!myChoices[c.id]));const c=(pool.length?pool:D)[Math.floor(Math.random()*(pool.length||D.length))];if(c)location.hash='#/'+c.id;}));
-  if(cfg.predOn!==false)tools.append(chipb('chart',t('lb'),0,openLeaderboard));
-  if(done)tools.append(chipb('image',t('voteCard'),0,openVoteCard));
-  main.append(tools);
-  const g=el('div','grid'),empty=el('p','empty',t('noMatch'));empty.hidden=true;
+  if(p!=='revealed'){
+    const todo=D.filter(c=>!myChoices[c.id]&&!c.closed);
+    if(p==='open'&&todo.length&&!guest){const cv=withIcon('a','live','vote',done?t('contVote',{n:todo.length}):t('startVote'));cv.href='#/'+todo[0].id;acts.append(cv);}
+    else if(allDone){const vc=withIcon('button','live','image',t('getCard'));vc.onclick=openVoteCard;acts.append(vc);}
+  }
+  if(done&&(p==='revealed'||!allDone))acts.append(chipb('image',t('voteCard'),0,openVoteCard));
+  if(cfg.predOn!==false)acts.append(chipb('chart',t('lb'),0,openLeaderboard));
+  if(acts.children.length)main.append(acts);
+  const g=el('div','grid');
   D.forEach((c,i)=>{
-    const voted=!!myChoices[c.id],a=el('a','tile'+(voted?' isdone':''));a.href='#/'+c.id;a.style.animationDelay=Math.min(i*25,600)+'ms';
+    const mine=myChoices[c.id],voted=!!mine,a=el('a','tile'+(voted?' isdone':''));a.href='#/'+c.id;a.style.animationDelay=Math.min(i*25,600)+'ms';
     a.style.setProperty('--d',((i*370)%2400)+'ms');
-    a.dataset.n=c.name.toLowerCase();a.dataset.d=voted?'1':'0';
+    // background collage of this category's nominee pictures (decorative)
+    const pics=c.noms.map(n=>n.img).filter(u=>u&&safeUrl(u)!=='#').slice(0,4);
+    if(pics.length){a.classList.add('art');const art=el('span','tart');art.setAttribute('aria-hidden','true');art.dataset.n=String(pics.length);
+      pics.forEach(u=>{const im=el('img');im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();im.src=u;art.append(im);});a.append(art);}
     const b=el('span','tbadge');b.append(icon(catIcon(c.name)));
     const tn=el('span','tn',c.name);tn.lang='en';a.append(b,tn);
-    const w=p==='revealed'?winnerOf(c):null;if(w){const wn=el('span','tw',w.name);wn.lang='en';a.append(wn);}
+    const w=p==='revealed'?winnerOf(c):null;
+    if(w){const wn=el('span','tw',w.name);wn.lang='en';a.append(wn);}
+    else if(voted){const pk=(c.noms.find(n=>n.id===mine)||{}).name;if(pk)a.append(el('span','tp',t('yourPick',{x:pk})));}
     if(voted){const d=el('span','done');d.append(icon('check'),el('span','sr',t('voted')));a.append(d);}
     tilt(a);g.append(a);});
-  function apply(){const v=q.value.trim().toLowerCase();let n=0;
-    [...g.children].forEach(a=>{const okq=a.dataset.n.includes(v),okf=homeFilter==='all'||(homeFilter==='done'?a.dataset.d==='1':a.dataset.d==='0');a.hidden=!(okq&&okf);if(!a.hidden)n++;});
-    empty.hidden=n>0;if(v||homeFilter!=='all')say(n?'':t('noMatch'));}
-  q.oninput=apply;apply();main.append(g,empty);
+  main.append(g);
   if(msgText){const m=el('div');m.id='msg';m.setAttribute('role','status');m.textContent=msgText;main.append(m);}
   main.append(aboutSection());
   app.append(main,footer());
