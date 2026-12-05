@@ -608,3 +608,16 @@ html[lang="ta"] .tile.ill .tn{letter-spacing:0;text-transform:none}
 :root[data-theme="light"] .illsvg .ico{stroke-width:1.75}
 :root[data-theme="light"] .illsvg .iorb{opacity:.85}
 :root[data-theme="light"] .illsvg .spk{fill:var(--c1)}
+
+/* ===== hand-drawn award art: colour-filled stencil with a glow ===== */
+.iart{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:180px;aspect-ratio:4/3;flex:none;transition:transform .4s var(--spring)}
+.tile.ill:first-child .iart{max-width:360px;aspect-ratio:1;margin:auto 0}
+.iart::after{content:'';position:absolute;left:22%;right:22%;bottom:2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);z-index:-1}
+.iglow{display:block;width:100%;height:100%;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c1) 90%,transparent)) drop-shadow(0 0 14px color-mix(in srgb,var(--c1) 55%,transparent));transition:filter .35s}
+.imask{display:block;width:100%;height:100%;background:linear-gradient(160deg,var(--c2) 0%,var(--c1) 65%,color-mix(in srgb,var(--c1) 70%,#fff) 100%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
+.tile.ill:hover .iart{transform:translateY(-6px) scale(1.05)}
+.tile.ill:hover .iglow{filter:drop-shadow(0 0 4px var(--c1)) drop-shadow(0 0 22px color-mix(in srgb,var(--c1) 75%,transparent))}
+:root[data-theme="light"] .iglow{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c1) 45%,transparent))}
+:root[data-motion="off"] .iart{transition:none}
+@media (max-width:640px){.iart{max-width:150px}.tile.ill:first-child .iart{max-width:240px}}

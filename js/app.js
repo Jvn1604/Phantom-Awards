@@ -574,6 +574,24 @@ let homeFilter='all';
 // one colour pair per card (base, light); Game of the Year is first, so it is gold
 const ILL_COLORS=[['#f5c542','#fff1b8'],['#a855f7','#e9d5ff'],['#22d3ee','#cffafe'],['#f472b6','#fce7f3'],['#84cc16','#ecfccb'],['#fb923c','#ffedd5'],
   ['#38bdf8','#e0f2fe'],['#f87171','#fee2e2'],['#2dd4bf','#ccfbf1'],['#e879f9','#fae8ff'],['#fbbf24','#fef3c7'],['#818cf8','#e0e7ff']];
+// Hand-drawn award art (assets/award_icons_only_transparent). First match wins: specific names first.
+const ART_DIR='assets/award_icons_only_transparent/';
+const DRAWN=[[/game of the year/,'01_Game_of_the_Year'],[/art direction/,'04_Best_Art_Direction'],[/direction/,'02_Best_Game_Direction'],[/narrative/,'03_Best_Narrative'],
+  [/visual/,'05_Best_Visual_Design'],[/score|music/,'06_Best_Score_and_Music'],[/audio/,'07_Best_Audio_Design'],[/impact/,'08_Games_for_Impact'],
+  [/community/,'09_Best_Community_Support'],[/ongoing/,'10_Best_Ongoing_Support'],[/debut/,'12_Best_Debut_Indie_Game'],[/independent|indie/,'11_Best_Independent_Game'],
+  [/action \/|adventure/,'14_Best_Action_Adventure'],[/boss/,null],[/action/,'13_Best_Action_Game'],[/rpg/,'15_Best_RPG'],[/fight/,'16_Best_Fighting'],
+  [/family/,'17_Best_Family'],[/remake|remaster/,'18_Best_Remake_Remaster'],[/\bsim\b|strategy/,'19_Best_Sim_Strategy'],[/esport/,'22_Best_Esports_Game'],
+  [/sport|racing/,'20_Best_Sports_Racing'],[/multiplayer/,'21_Best_Multiplayer'],[/hidden gem/,'23_Best_Hidden_Gem'],[/co-?op/,'24_Best_Co-op_Game'],
+  [/roguelike/,'25_Best_Roguelike'],[/soulslike/,'26_Best_Soulslike'],[/open world/,'27_Best_Open_World'],[/platform/,'28_Best_Platformer']];
+function drawnArt(catName){const s=String(catName).toLowerCase();for(const [r,f] of DRAWN)if(r.test(s))return f?ART_DIR+f+'_icon.png':null;return null;}
+// The drawing is used as a stencil (CSS mask) filled with the card's colour, inside a glowing wrapper.
+// The glow lives on the wrapper because a filter on the masked element itself would be cut off by the mask.
+function artIllustration(catName,fallbackIcon){
+  const src=drawnArt(catName);if(!src)return illustration(fallbackIcon);
+  const box=el('span','iart'),glow=el('span','iglow'),m=el('span','imask');box.setAttribute('aria-hidden','true');
+  m.style.webkitMaskImage=m.style.maskImage='url("'+encodeURI(src)+'")';
+  glow.append(m);box.append(glow);return box;
+}
 // Category illustration: the line icon drawn large with a colour gradient, a soft 3D shadow,
 // an orbit ring passing behind and in front of it, a ground shadow and sparkles. Decorative only.
 let illN=0;
@@ -620,7 +638,7 @@ function home(){
     const w=p==='revealed'?winnerOf(c):null,pick=c.noms.find(n=>n.id===mine);
     const num=el('span','pnum',String(i+1).padStart(2,'0'));num.setAttribute('aria-hidden','true');a.append(num);
     if(voted){const rb=el('span','pvote',t('voted'));rb.setAttribute('aria-hidden','true');a.append(rb);}
-    a.append(illustration(catIcon(c.name)),el('span','idiv'));
+    a.append(artIllustration(c.name,catIcon(c.name)),el('span','idiv'));
     const body=el('span','pbody'),tn=el('span','tn',c.name);tn.lang='en';body.append(tn);
     if(w){const wn=el('span','tw',w.name);wn.lang='en';body.append(wn);}
     else if(pick)body.append(el('span','tp',t('yourPick',{x:pick.name})));
