@@ -493,3 +493,6 @@ button.toast{cursor:pointer;font:inherit}
 @keyframes toastTop{0%{opacity:0;transform:translate(-50%,-14px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
 .toast.err{animation:none;opacity:1;transform:translateX(-50%)}
 .hero{overflow-x:clip}
+/* cards stay flat (no 3D context) so the picture never sits above the select button */
+.g{transform-style:flat}
+.g.can .gimg,.g.can .gbody{cursor:pointer}

@@ -604,7 +604,9 @@ function cat(c){
   noms.forEach((nm,i)=>{
     const x=el('div','g'+(open?' can':'')+(voted===nm.id?' voted':'')+(w&&w.id===nm.id?' win':'')+(justVoted===c.id&&voted===nm.id?' pop':''));
     x.style.animationDelay=(i*70)+'ms';
-    if(open){const s=aria(el('button','gsel'),t('select')+': '+nm.name);s.setAttribute('aria-pressed','false');s.onclick=e=>choose(nm,e);x.append(s);sels[nm.id]=s;}
+    if(open){const s=aria(el('button','gsel'),t('select')+': '+nm.name);s.setAttribute('aria-pressed','false');x.append(s);sels[nm.id]=s;
+      // the whole card picks the nominee (picture, name, description), except its own Predict/Trailer buttons
+      x.onclick=e=>{if(e.target.closest('.pill'))return;choose(nm,e);};}
     const ck=el('span','chk');ck.setAttribute('aria-hidden','true');ck.append(icon('check'));x.append(ck);
     const gi=el('div','gimg');
     if(nm.img&&safeUrl(nm.img)!=='#'){
