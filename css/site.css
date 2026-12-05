@@ -496,3 +496,8 @@ button.toast{cursor:pointer;font:inherit}
 /* cards stay flat (no 3D context) so the picture never sits above the select button */
 .g{transform-style:flat}
 .g.can .gimg,.g.can .gbody{cursor:pointer}
+/* my vote card */
+.vcard{display:block;width:100%;height:auto;margin:14px 0;border-radius:12px;border:1px solid var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.vcrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.vcrow .vote{text-decoration:none}
+button.live{border:0;cursor:pointer}
