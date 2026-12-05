@@ -72,7 +72,7 @@ Object.assign(TXT.en,{back:'All categories',yourvote:'Your vote',pickTag:"Phanto
  offline:'You are offline. Votes will not be saved until you reconnect.',loadErr:'Could not refresh the latest data. Check your connection.',
  errTitle:'Something went wrong',errBody:'We could not connect to the voting server. Check your connection and try again.',retry:'Try again',browse:'Browse categories',
  swipe:'Swipe left or right to change category',skipTo:'Skip to content',noMatch:'No categories match your search.',close:'Close',menu:'Account menu',
- progress:'{a} of {b} categories voted',select:'Select',you:'you',privacyL:'Privacy',termsL:'Terms',privacyPolicy:'Privacy Policy',contact:'Contact',on:'On',off:'Off',
+ progress:'{a} of {b} categories voted',select:'Select',you:'you',privacyL:'Privacy',termsL:'Terms',privacyPolicy:'Privacy Policy',contact:'Contact',saving:'Saving',on:'On',off:'Off',
  fanMade:'Fan-made awards by the DePhantom தமிழ் community. Not affiliated with The Game Awards.',loading:'Loading'});
 Object.assign(TXT.ta,{back:'அனைத்து பிரிவுகள்',yourvote:'உங்கள் வாக்கு',pickTag:'Phantom தேர்வு',winner:'வெற்றியாளர்',live:'நேரலை முடிவுகளைப் பாருங்கள்',
  predTip:'சமூக வாக்கில் வெல்லும் என நினைக்கும் விளையாட்டில் "கணி" என்பதை அழுத்துங்கள். சரியான கணிப்புக்கு 10 புள்ளிகள்.',
@@ -90,7 +90,7 @@ Object.assign(TXT.ta,{back:'அனைத்து பிரிவுகள்',y
  offline:'இணைய இணைப்பு இல்லை. மீண்டும் இணையும் வரை வாக்குகள் சேமிக்கப்படாது.',loadErr:'புதிய தரவைப் பெற முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்.',
  errTitle:'ஏதோ தவறு நடந்தது',errBody:'வாக்கு சேவையகத்துடன் இணைக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',retry:'மீண்டும் முயற்சி',browse:'பிரிவுகளைப் பார்',
  swipe:'பிரிவை மாற்ற இடது அல்லது வலது பக்கம் ஸ்வைப் செய்யவும்',skipTo:'உள்ளடக்கத்திற்குச் செல்',noMatch:'உங்கள் தேடலுக்குப் பொருந்தும் பிரிவுகள் இல்லை.',close:'மூடு',menu:'கணக்கு மெனு',
- progress:'{b} பிரிவுகளில் {a} வாக்களித்தவை',select:'தேர்ந்தெடு',you:'நீங்கள்',privacyL:'தனியுரிமை',termsL:'விதிமுறைகள்',privacyPolicy:'தனியுரிமைக் கொள்கை',contact:'தொடர்பு',on:'ஆன்',off:'ஆஃப்',
+ progress:'{b} பிரிவுகளில் {a} வாக்களித்தவை',select:'தேர்ந்தெடு',you:'நீங்கள்',privacyL:'தனியுரிமை',termsL:'விதிமுறைகள்',privacyPolicy:'தனியுரிமைக் கொள்கை',contact:'தொடர்பு',saving:'சேமிக்கிறது',on:'ஆன்',off:'ஆஃப்',
  fanMade:'DePhantom தமிழ் சமூகத்தின் ரசிகர் விருதுகள். The Game Awards உடன் தொடர்பு இல்லை.',loading:'ஏற்றுகிறது'});
 
 const {C,el,makeClient,configured,safeUrl,maskEmail,icon,withIcon,catIcon}=PA;
@@ -567,10 +567,11 @@ function cat(c){
   btn.onclick=async()=>{
     if(!pending)return;
     if(online){
-      btn.disabled=true;
+      btn.disabled=true;btn.classList.add('busy');btnTxt.textContent=t('saving')+'…';   // instant feedback: saving can take a few seconds
       const {error}=await sb.from('votes').upsert({category_id:c.id,choice:pending,updated_at:new Date().toISOString()},{onConflict:'voter_id,category_id'});
-      if(error){btn.disabled=false;msgText=navigator.onLine?await explainRejection(error):t('offline');msg.textContent=msgText;return;}
-      msgText=t('saved');await loadData();confetti();sfx('vote');
+      if(error){btn.classList.remove('busy');label();msgText=navigator.onLine?await explainRejection(error):t('offline');msg.textContent=msgText;return;}
+      myChoices[c.id]=pending;msgText=t('saved');confetti();sfx('vote');
+      loadData();   // refresh totals in the background; the vote is already saved
     }else{myChoices[c.id]=pending;msgText=t('noSave');sfx('vote');}
     justVoted=c.id;route();
     if(auto)setTimeout(()=>{if(location.hash==='#/'+c.id)location.hash=goNext;},1300);
