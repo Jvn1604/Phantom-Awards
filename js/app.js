@@ -92,6 +92,53 @@ Object.assign(TXT.ta,{back:'அனைத்து பிரிவுகள்',y
  swipe:'பிரிவை மாற்ற இடது அல்லது வலது பக்கம் ஸ்வைப் செய்யவும்',skipTo:'உள்ளடக்கத்திற்குச் செல்',noMatch:'உங்கள் தேடலுக்குப் பொருந்தும் பிரிவுகள் இல்லை.',close:'மூடு',menu:'கணக்கு மெனு',
  progress:'{b} பிரிவுகளில் {a} வாக்களித்தவை',select:'தேர்ந்தெடு',you:'நீங்கள்',privacyL:'தனியுரிமை',termsL:'விதிமுறைகள்',privacyPolicy:'தனியுரிமைக் கொள்கை',contact:'தொடர்பு',saving:'சேமிக்கிறது',on:'ஆன்',off:'ஆஃப்',
  fanMade:'DePhantom தமிழ் சமூகத்தின் ரசிகர் விருதுகள். The Game Awards உடன் தொடர்பு இல்லை.',loading:'ஏற்றுகிறது'});
+// Design pass (Dec 2026): clearer wording, states and messages
+Object.assign(TXT.en,{
+ a2:'Vote totals stay hidden on the site until {date}. Then the live reveal opens.',
+ a5:'Your name, email, picture and votes are deleted 90 days after the results. You can download or delete your data any time from the account menu (your picture, top right).',
+ match:'You picked the winner in {a} of the {b} categories you voted in.',
+ predTip:'Think you know who will win? Hit Predict on that nominee. Each correct call earns 10 points.',
+ needGoogle:'You need a Google account to vote. Sign out, then sign in with Google.',
+ changeok:'Vote saved. You can change it until voting closes.',delData:'Delete my account and data',
+ click:'Tap or press Space for the next one · ← back · Esc to exit',
+ lbEmpty:'No scores yet. Check back after the reveal.',lbSignIn:'Sign in to see the leaderboard.',
+ errGeneric:'Something went wrong. Please try again.',noServer:"The voting server didn't respond.",
+ darkTheme:'Dark theme',lightTheme:'Light theme',filter:'Filter',catsNav:'Categories',
+ dU:'D',hU:'H',mU:'M',sU:'S',days:'days',hours:'hours',minutes:'minutes',player:'Player',
+ pickFirst:'Pick a nominee first.',yourPick:'Your pick: {x}',votedFor:'Voted for {x}. Pick another card to change it.',
+ unsaved:"You picked {x} but haven't voted yet. Press Vote, or press again to leave without voting.",
+ predSaved:'Prediction saved. This is not your vote.',timeout:"Couldn't save. Check your connection and try again.",
+ left:'{n} left',motion:'Animations',signin:'Sign in',winnersTag:'The winners are in!',
+ allDone:'All done! You voted in every category. You can change votes until voting closes.',
+ deleted:'Your account and data were deleted.',exit:'Exit',
+ inApp:"Google sign-in doesn't work inside this app. Open this page in Chrome or Safari to sign in.",copyLink:'Copy link',copied:'Link copied',
+ tickHint:'Tick the box to continue · Sila tanda kotak untuk teruskan'});
+Object.assign(TXT.ta,{
+ a1:'Google மூலம் உள்நுழைந்து, ஒவ்வொரு பிரிவிலும் ஒரு பரிந்துரையைத் தேர்ந்தெடுத்து "வாக்களி" அழுத்துங்கள். வாக்களிப்பு முடியும் வரை உங்கள் வாக்கை மாற்றலாம்.',
+ a2:'வாக்கு எண்ணிக்கை {date} வரை தளத்தில் யாருக்கும் காட்டப்படாது. அதன் பின் நேரலை முடிவுகள் திறக்கும்.',
+ a3:'சமூக வாக்கில் வெல்லும் என நீங்கள் நினைக்கும் பரிந்துரையில் "கணி" அழுத்துங்கள். ஒவ்வொரு சரியான கணிப்புக்கும் முன்னணிப் பட்டியலில் 10 புள்ளிகள்.',
+ a5:'உங்கள் பெயர், மின்னஞ்சல், படம் மற்றும் வாக்குகள் முடிவுகள் வெளியான 90 நாட்களுக்குப் பின் நீக்கப்படும். கணக்கு மெனுவில் (மேல் வலது படம்) எப்போது வேண்டுமானாலும் பதிவிறக்கலாம் அல்லது நீக்கலாம்.',
+ match:'நீங்கள் வாக்களித்த {b} பிரிவுகளில் {a}-இல் வெற்றியாளரையே தேர்ந்தீர்கள்!',
+ predTip:'யார் வெல்வார்கள் என்று நினைக்கிறீர்கள்? அந்தப் பரிந்துரையில் "கணி" அழுத்துங்கள். சரியான ஒவ்வொரு கணிப்புக்கும் 10 புள்ளிகள்.',
+ pick:'ஒன்றைத் தேர்ந்தெடுத்து "வாக்களி" அழுத்துங்கள்.',
+ needGoogle:'வாக்களிக்க Google கணக்கு தேவை. வெளியேறி, Google மூலம் உள்நுழையுங்கள்.',
+ loadErr:'புதிய தரவைப் பெற முடியவில்லை. இணைப்பைச் சரிபாருங்கள்.',swipe:'பிரிவை மாற்ற இடம் அல்லது வலமாக ஸ்வைப் செய்யுங்கள்',
+ finish:'முடிந்தது',fTodo:'வாக்களிக்காதவை',saved:'வாக்குப் பதிவானது!',catclosed:'இந்தப் பிரிவுக்கான வாக்களிப்பு முடிந்தது',
+ delConfirm:'இது உங்கள் கணக்கு, வாக்குகள், கணிப்புகள் அனைத்தையும் நிரந்தரமாக நீக்கும். மீட்க முடியாது. தொடரவா?',
+ changeok:'வாக்குப் பதிவானது. வாக்களிப்பு முடியும் வரை மாற்றலாம்.',progress:'{b} பிரிவுகளில் {a}-இல் வாக்களித்துள்ளீர்கள்',
+ click:'அடுத்ததற்கு தட்டுங்கள் அல்லது Space அழுத்துங்கள் · ← பின் · வெளியேற Esc',
+ lbEmpty:'இன்னும் புள்ளிகள் இல்லை. முடிவுகள் வெளியான பின் பாருங்கள்.',lbSignIn:'முன்னணிப் பட்டியலைப் பார்க்க உள்நுழையுங்கள்.',
+ errGeneric:'ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்யுங்கள்.',noServer:'வாக்கு சேவையகம் பதிலளிக்கவில்லை.',
+ darkTheme:'இருண்ட தீம்',lightTheme:'வெளிர் தீம்',filter:'வடிகட்டு',catsNav:'பிரிவுகள்',
+ dU:'நா',hU:'மணி',mU:'நிமி',sU:'வி',days:'நாட்கள்',hours:'மணி',minutes:'நிமிடங்கள்',player:'வீரர்',
+ pickFirst:'முதலில் ஒரு பரிந்துரையைத் தேர்ந்தெடுங்கள்.',yourPick:'உங்கள் தேர்வு: {x}',votedFor:'{x}-க்கு வாக்களித்தீர்கள். மாற்ற வேறொன்றைத் தேர்ந்தெடுங்கள்.',
+ unsaved:'நீங்கள் {x}-ஐத் தேர்ந்தெடுத்தீர்கள், ஆனால் இன்னும் வாக்களிக்கவில்லை. "வாக்களி" அழுத்துங்கள், அல்லது வாக்களிக்காமல் செல்ல மீண்டும் அழுத்துங்கள்.',
+ predSaved:'கணிப்பு சேமிக்கப்பட்டது. இது உங்கள் வாக்கு அல்ல.',timeout:'சேமிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.',
+ left:'இன்னும் {n}',motion:'அசைவுகள்',signin:'உள்நுழை',winnersTag:'வெற்றியாளர்கள் அறிவிக்கப்பட்டனர்!',
+ allDone:'அனைத்துப் பிரிவுகளிலும் வாக்களித்துவிட்டீர்கள்! வாக்களிப்பு முடியும் வரை மாற்றலாம்.',
+ deleted:'உங்கள் கணக்கும் தரவும் நீக்கப்பட்டன.',exit:'வெளியேறு',
+ inApp:'இந்த ஆப்பில் Google உள்நுழைவு வேலை செய்யாது. உள்நுழைய இந்தப் பக்கத்தை Chrome அல்லது Safari-இல் திறங்கள்.',copyLink:'இணைப்பை நகலெடு',copied:'இணைப்பு நகலெடுக்கப்பட்டது',
+ tickHint:'தொடர கட்டத்தைத் தேர்ந்தெடுங்கள் · Tick the box to continue'});
 
 const {C,el,makeClient,configured,safeUrl,maskEmail,icon,withIcon,catIcon}=PA;
 const CHANNEL_URL=safeUrl(C.CHANNEL_URL||'https://www.youtube.com/@ImDePhantom');
@@ -108,7 +155,7 @@ document.documentElement.lang=lang==='ta'?'ta':'en';
 document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem('theme')||'dark';}catch(e){return 'dark';}})();
 const app=document.getElementById('app');
 const DEMO=new URLSearchParams(location.search).has('demo');
-let needConsent=false,myPreds={},needLogin=false,user=null,voters=null,sb=null,online=false,myChoices={},counts={},pending=null,msgText='',timer=null,fatal='',loadFail=false;
+let guest=false,needConsent=false,myPreds={},needLogin=false,user=null,voters=null,sb=null,online=false,myChoices={},counts={},pending=null,msgText='',timer=null,fatal='',loadFail=false;
 let cfg={ends:new Date(Date.now()+7*864e5),reveal:new Date(Date.now()+14*864e5)};
 // ?demo = preview the results reveal with fake numbers · ?demo=open = preview voting
 const DEMO_OPEN=new URLSearchParams(location.search).get('demo')==='open';
@@ -118,7 +165,8 @@ else if(DEMO){voters=1234;cfg.ends=new Date(Date.now()-2e3);cfg.reveal=new Date(
 
 const phase=()=>{const n=Date.now();return n<cfg.ends?(cfg.paused?'paused':'open'):n<cfg.reveal?'closed':'revealed';};
 const fmt=d=>d.toLocaleString(lang==='ta'?'ta-IN':'en-GB',{dateStyle:'medium',timeStyle:'short'});
-const reducedMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{if(localStorage.getItem('motion')==='off')document.documentElement.dataset.motion='off';}catch(e){}
+const reducedMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.motion==='off';
 function link(txt,href,ic){const a=ic?withIcon('a',0,ic,txt):el('a',0,txt);a.href=href;if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener noreferrer';}return a;}
 function aria(e,label){e.setAttribute('aria-label',label);e.title=label;return e;}
 
@@ -185,32 +233,38 @@ function modal(title,sub){
   ov.append(box);document.body.append(ov);requestAnimationFrame(()=>x.focus());
   return {box,close};
 }
+const live=el('div','sr');live.setAttribute('role','status');live.setAttribute('aria-live','polite');document.body.append(live);
+function say(m){live.textContent='';if(m)setTimeout(()=>{live.textContent=m;},60);}
+// Errors (alert icon) stay until closed; a toast with an action is a real button.
 function toast(m,fn,ic){
   document.querySelectorAll('.toast').forEach(x=>x.remove());
-  const e=el('div','toast');e.setAttribute('role','status');if(ic)e.append(icon(ic));e.append(el('span',0,m));
-  if(fn){e.style.cursor='pointer';e.onclick=()=>{e.remove();fn();};}
-  document.body.append(e);setTimeout(()=>e.remove(),3900);
+  const err=ic==='alert',e=el(fn?'button':'div','toast'+(err?' err':''));if(ic)e.append(icon(ic));e.append(el('span',0,m));
+  if(fn)e.onclick=()=>{e.remove();fn();};
+  if(err){const x=aria(el('button','tx'),t('close'));x.append(icon('x'));x.onclick=ev=>{ev.stopPropagation();e.remove();};e.append(x);}
+  document.body.append(e);say(m);if(!err)setTimeout(()=>e.remove(),4200);
 }
 function ibtn(ic,label,fn,withLabel){const b=aria(el('button','ib'+(withLabel?'':' icon')),label);b.append(icon(ic));if(withLabel)b.append(el('span','lbl',label));b.onclick=fn;return b;}
 const curTheme=()=>document.documentElement.dataset.theme||'dark';
 function themeBtn(after){
   const light=curTheme()==='light';
-  return ibtn(light?'moon':'sun',light?'Dark theme':'Light theme',()=>{const n=curTheme()==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}(after||route)();});
+  return ibtn(light?'moon':'sun',light?t('darkTheme'):t('lightTheme'),()=>{const n=curTheme()==='light'?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}(after||route)();});
 }
 function langBtn(after){
-  const b=aria(el('button','ib',lang==='en'?'தமிழ்':'EN'),lang==='en'?'தமிழ் / Tamil':'English');
+  const b=aria(el('button','ib',lang==='en'?'தமிழ்':'EN'),lang==='en'?'தமிழ் / Tamil':'English');b.lang=lang==='en'?'ta':'en';
   b.onclick=()=>{setLang(lang==='en'?'ta':'en');(after||route)();};return b;
 }
-const ini=n=>String(n).split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-function medal(pos){const m=el('span','medal m'+pos,String(pos));m.setAttribute('aria-label','#'+pos);return m;}
+// initials for cards without a picture; a leading number stays whole ("007 First Light" -> "007")
+const ini=n=>{const w=String(n).split(/\s+/).filter(Boolean);return /^\d/.test(w[0]||'')?w[0].slice(0,4):w.slice(0,2).map(x=>x[0]).join('').toUpperCase();};
+function initials(n){const s=el('span','ini',ini(n));s.setAttribute('aria-hidden','true');return s;}
+function medal(pos){const m=el('span','medal m'+pos);const v=el('span',0,String(pos));v.setAttribute('aria-hidden','true');m.append(v,el('span','sr','#'+pos));return m;}
 
 // ---- account menu ----
 function userChip(){
   if(!user)return null;
   const md=user.user_metadata||{};
-  const name=md.full_name||md.name||(user.email||'').split('@')[0]||'Player';
-  const wrap=el('div','uchip'),btn=aria(el('button','ubtn'),t('menu'));
-  btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');
+  const name=md.full_name||md.name||(user.email||'').split('@')[0]||t('player');
+  const wrap=el('div','uchip'),btn=aria(el('button','ubtn'),name+' · '+t('menu'));
+  btn.setAttribute('aria-expanded','false');
   const av=md.avatar_url||md.picture,phAv=()=>el('span','uav ph',(name.trim()[0]||'?').toUpperCase());
   if(av){const im=el('img','uav');im.src=av;im.referrerPolicy='no-referrer';im.alt='';im.onerror=()=>im.replaceWith(phAv());btn.append(im);}else btn.append(phAv());
   btn.append(el('span','uname',name),icon('down'));
@@ -226,13 +280,15 @@ function userChip(){
   menu.append(
     item('award',t('badges'),()=>{setOpen(false);openBadges();},bl.filter(b=>b.earned).length+'/'+bl.length),
     soundItem(),
-    item('download',t('dlData'),async()=>{const r=await sb.rpc('export_my_data');if(r.error){toast(r.error.message,null,'alert');return;}
+    item('download',t('dlData'),async()=>{const r=await sb.rpc('export_my_data');if(r.error){toast(t('errGeneric'),null,'alert');return;}
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r.data,null,2)],{type:'application/json'}));a.download='phantom-awards-my-data.json';a.click();}),
     el('div','msep'),
     item('logout',t('signout'),async()=>{await sb.auth.signOut();location.hash='#/';location.reload();}),
+    el('div','msep'),
     item('trash',t('delData'),async()=>{if(!confirm(t('delConfirm')))return;const r=await sb.rpc('delete_my_account');
-      if(r.error){toast(r.error.message,null,'alert');return;}try{localStorage.clear();}catch(er){}await sb.auth.signOut();location.hash='#/';location.reload();},null,'danger'));
-  const setOpen=o=>{wrap.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));};
+      if(r.error){toast(t('errGeneric'),null,'alert');return;}try{localStorage.clear();sessionStorage.setItem('deleted','1');}catch(er){}await sb.auth.signOut();location.hash='#/';location.reload();},null,'danger'));
+  const setOpen=o=>{wrap.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));if(o){const f=menu.querySelector('.mi');if(f)f.focus();}};
+  wrap.addEventListener('focusout',e=>{if(wrap.classList.contains('open')&&!wrap.contains(e.relatedTarget))setOpen(false);});
   btn.onclick=e=>{e.stopPropagation();setOpen(!wrap.classList.contains('open'));};
   wrap.onkeydown=e=>{if(e.key==='Escape'&&wrap.classList.contains('open')){setOpen(false);btn.focus();}};
   menu.onclick=e=>e.stopPropagation();
@@ -259,10 +315,11 @@ async function openLeaderboard(){
   const list=el('div');box.append(list);
   const mine=withIcon('p','sub','sparkles',t('youHave')+': '+Object.keys(myPreds).length);
   if(phase()!=='revealed'){list.append(withIcon('p','sub','lock',t('lbLocked')),mine);return;}
+  if(!user&&!DEMO){list.append(withIcon('p','sub','lock',t('lbSignIn')));return;}
   let rows=[];
   if(DEMO)rows=[{pos:1,name:'Demo P.',points:150,correct:15,total:20,is_me:false},{pos:2,name:'Sample S.',points:130,correct:13,total:20,is_me:true},{pos:3,name:'Test T.',points:90,correct:9,total:18,is_me:false}];
-  else if(online){list.append(el('p','sub',t('loading')+'…'));const r=await sb.rpc('get_leaderboard');list.innerHTML='';if(r.error){list.append(el('p','sub',r.error.message));return;}rows=r.data||[];}
-  if(!rows.length){list.append(el('p','sub','—'),mine);return;}
+  else if(online){list.append(el('p','sub',t('loading')+'…'));const r=await sb.rpc('get_leaderboard');list.innerHTML='';if(r.error){list.append(el('p','sub',t('errGeneric')));return;}rows=r.data||[];}
+  if(!rows.length){list.append(el('p','sub',t('lbEmpty')),mine);return;}
   rows.forEach(row=>{
     const d=el('div','brow'+(row.is_me?' on':'')),inf=el('div','binf');
     inf.append(el('b',0,row.name+(row.is_me?' ('+t('you')+')':'')),el('small',0,row.correct+'/'+row.total+' ✓'));
@@ -272,7 +329,9 @@ async function openLeaderboard(){
 }
 async function explainRejection(err){
   const m=(err&&err.message)||'';
-  if(!/row-level security|violates|permission/i.test(m))return m;
+  if(!navigator.onLine||/fetch|network|timeout/i.test(m))return t('timeout');
+  if(/Too many votes/.test(m))return m;
+  if(!/row-level security|violates|permission/i.test(m))return t('errGeneric');
   const r=await sb.rpc('participation_status');
   if(r.error||!r.data)return t('rejected');
   const s=r.data;
@@ -304,8 +363,8 @@ function openTrailer(nm){
 
 // ---- badges ----
 const BT={
- en:{first:['First Vote','Cast your first vote'],roll:['On a Roll','Vote in 10 categories'],half:['Halfway There','Vote in half of the categories'],complete:['Completionist','Vote in every category'],crowd:['Crowd Reader','Match the community winner 10 times'],oracle:['Oracle','Match the community winner in half the categories'],seer:['Fortune Teller','Predict the winner in 10 categories']},
- ta:{first:['முதல் வாக்கு','உங்கள் முதல் வாக்கைப் பதிவு செய்யுங்கள்'],roll:['வேகமாகச் செல்கிறீர்கள்','10 பிரிவுகளில் வாக்களியுங்கள்'],half:['பாதி வழி','பாதிப் பிரிவுகளில் வாக்களியுங்கள்'],complete:['முழுமையாளர்','அனைத்துப் பிரிவுகளிலும் வாக்களியுங்கள்'],crowd:['மக்கள் மனம் அறிந்தவர்','சமூக வெற்றியாளருடன் 10 முறை ஒத்துப்போங்கள்'],oracle:['சோதிடர்','பாதிப் பிரிவுகளில் சமூக வெற்றியாளரைக் கணியுங்கள்'],seer:['எதிர்காலம் கணிப்பவர்','10 பிரிவுகளில் வெற்றியாளரைக் கணியுங்கள்']}
+ en:{first:['First Vote','Cast your first vote'],roll:['On a Roll','Vote in 10 categories'],half:['Halfway There','Vote in half of the categories'],complete:['Completionist','Vote in every category'],crowd:['Crowd Reader','Vote for the winner in 10 categories'],oracle:['Oracle','Vote for the winner in half the categories'],seer:['Fortune Teller','Make a prediction in 10 categories']},
+ ta:{first:['முதல் வாக்கு','உங்கள் முதல் வாக்கைப் பதிவு செய்யுங்கள்'],roll:['வேகமாகச் செல்கிறீர்கள்','10 பிரிவுகளில் வாக்களியுங்கள்'],half:['பாதி வழி','பாதிப் பிரிவுகளில் வாக்களியுங்கள்'],complete:['அனைத்தையும் முடித்தவர்','அனைத்துப் பிரிவுகளிலும் வாக்களியுங்கள்'],crowd:['மக்கள் மனம் அறிந்தவர்','10 பிரிவுகளில் வெற்றியாளருக்கே வாக்களியுங்கள்'],oracle:['சோதிடர்','பாதிப் பிரிவுகளில் வெற்றியாளருக்கே வாக்களியுங்கள்'],seer:['எதிர்காலம் கணிப்பவர்','10 பிரிவுகளில் கணிப்பு செய்யுங்கள்']}
 };
 function badgeList(){
   const done=Object.keys(myChoices).length,total=D.length,rev=phase()==='revealed';
@@ -380,8 +439,9 @@ function header(){
   const tx=el('span');tx.append(el('b',0,'Phantom Awards'),el('small',0,t('by')));
   b.append(im,tx);
   const tr=el('div','tr');
-  tr.append(ibtn('handshake',t('collabs'),openCollabs,innerWidth>640),ibtn('help',t('about'),openAbout),themeBtn(),langBtn());
+  tr.append(ibtn('users',t('collabs'),openCollabs,innerWidth>640),ibtn('help',t('about'),openAbout),themeBtn(),langBtn());
   const u=userChip();if(u)tr.append(u);
+  else if(guest){const si=el('button','ib');si.append(icon('user'),el('span','lbl',t('signin')));aria(si,t('signin'));si.onclick=()=>{needLogin=true;route();};tr.append(si);}
   top.append(b,tr);return top;
 }
 function footer(){
@@ -389,7 +449,10 @@ function footer(){
   l.append(link('YouTube',CHANNEL_URL,'youtube'));
   if(hasDiscord)l.append(link('Discord',safeUrl(DISCORD_URL),'chat'));
   l.append(link(t('privacyL'),'privacy.html','shield'),link(t('termsL'),'terms.html','book'),link(t('contact'),'mailto:'+CONTACT,'chat'));
-  f.append(l,el('div',0,t('fanMade')));
+  const off=document.documentElement.dataset.motion==='off',mb=el('button','mot');mb.setAttribute('aria-pressed',String(!off));
+  mb.append(icon(off?'pause':'play'),el('span',0,t('motion')+': '+(off?t('off'):t('on'))));
+  mb.onclick=()=>{const o=document.documentElement.dataset.motion==='off';if(o)delete document.documentElement.dataset.motion;else document.documentElement.dataset.motion='off';try{localStorage.setItem('motion',o?'on':'off');}catch(e){}route();};
+  l.append(mb);f.append(l,el('div',0,t('fanMade')));
   return f;
 }
 function banners(m){
@@ -398,9 +461,9 @@ function banners(m){
   if(cfg.announcement){const a=withIcon('div','ann','megaphone',cfg.announcement);a.setAttribute('role','note');m.append(a);}
 }
 function countdown(){
-  const box=el('div','stat cdw'),segs=el('div','segs'),lab=el('span','lbl');segs.setAttribute('aria-hidden','true');box.append(segs,lab);
+  const box=el('div','stat cdw'),segs=el('div','segs'),lab=el('span','lbl'),sr=el('span','sr');segs.setAttribute('aria-hidden','true');box.append(segs,lab,sr);
   const mkSeg=l=>{const sg=el('div','seg'),v=el('b',0,'00');sg.append(v,el('small',0,l));segs.append(sg);return v;};
-  const d=mkSeg('D'),h=mkSeg('H'),m=mkSeg('M'),sc=mkSeg('S');
+  const d=mkSeg(t('dU')),h=mkSeg(t('hU')),m=mkSeg(t('mU')),sc=mkSeg(t('sU'));
   const setv=(e,v)=>{if(e.textContent!==v){e.textContent=v;e.classList.remove('flip');void e.offsetWidth;e.classList.add('flip');}};
   const tick=()=>{
     const p=phase();
@@ -410,7 +473,7 @@ function countdown(){
     let s=Math.max(0,Math.floor((target-Date.now())/1000));
     const dd=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const mm=Math.floor(s/60);
     setv(d,String(dd).padStart(2,'0'));setv(h,String(hh).padStart(2,'0'));setv(m,String(mm).padStart(2,'0'));setv(sc,String(s%60).padStart(2,'0'));
-    box.setAttribute('aria-label',lab.textContent+': '+dd+'d '+hh+'h '+mm+'m');
+    const txt=dd+' '+t('days')+' '+hh+' '+t('hours')+' '+mm+' '+t('minutes');if(sr.textContent!==txt)sr.textContent=txt;   // changes once a minute, not a live region
   };
   tick();clearInterval(timer);timer=setInterval(()=>{if(!document.body.contains(box)){clearInterval(timer);return;}tick();},1000);
   return box;
@@ -431,7 +494,7 @@ function ring(done,total){
   mk('rb');const f=mk('rf');f.setAttribute('stroke-dasharray',C);f.setAttribute('stroke-dashoffset',C);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.strokeDashoffset=C*(1-(total?done/total:0));}));
   const rl=el('div','rl');if(total&&done>=total)rl.append(icon('check'));else rl.textContent=done+'/'+total;
-  rw.append(s,rl);w.append(rw,el('span','lbl',t('voted')));return w;
+  rw.append(s,rl);w.append(rw,el('span','lbl',total>done?t('left',{n:total-done}):t('voted')));return w;
 }
 
 // ---- home ----
@@ -439,23 +502,24 @@ let homeFilter='all';
 function home(){
   app.innerHTML='';app.append(header());
   const main=el('main');main.id='main';main.tabIndex=-1;banners(main);
-  const hero=el('div','hh');hero.append(el('div','eyebrow',t('by')),el('h1','title shim','Phantom Awards'),el('div','yr','2026'),el('p','sub',t('tag')));main.append(hero);
   const done=Object.keys(myChoices).length,p=phase();
-  const row=el('div','stats');row.append(ring(done,D.length),countdown());
+  const hero=el('div','hh');hero.append(el('div','eyebrow',t('by')),el('h1','title shim','Phantom Awards'),el('div','yr','2026'),el('p','sub',p==='revealed'?t('winnersTag'):t('tag')));main.append(hero);
+  const row=el('div','stats');if(p!=='revealed'&&!guest)row.append(ring(done,D.length));row.append(countdown());
   if(voters!=null){const f=el('div','stat'),n=el('b','big','0');f.append(icon('flame','fi'),n,el('span','lbl',t('fans')));row.append(f);countUp(n,voters);}
   main.append(row);
   if(p==='revealed'){const a=withIcon('a','live','play',t('live'));a.href='#/reveal';main.append(a);
     if(done){const hit=D.filter(c=>{const w=winnerOf(c);return w&&myChoices[c.id]===w.id;}).length;
-      main.append(el('p','sub',t('match')+' '+hit+' / '+done));}}
+      main.append(el('p','sub',t('match',{a:hit,b:done})));}}
   const tools=el('div','tools'),sw=el('label','search'),q=el('input');
   q.type='search';q.placeholder=t('search');q.setAttribute('aria-label',t('search'));q.autocomplete='off';sw.append(icon('search'),q);
-  const chips=el('div','seg-ctl');chips.setAttribute('role','group');chips.setAttribute('aria-label','Filter');
-  [['all',t('fAll')],['todo',t('fTodo')],['done',t('fDone')]].forEach(([k,l])=>{
+  const chips=el('div','seg-ctl');chips.setAttribute('role','group');chips.setAttribute('aria-label',t('filter'));
+  const todo=D.filter(c=>!myChoices[c.id]).length;
+  [['all',t('fAll')],['todo',t('fTodo')+(p==='open'&&todo?' ('+todo+')':'')],['done',t('fDone')]].forEach(([k,l])=>{
     const b=el('button',0,l);b.setAttribute('aria-pressed',String(homeFilter===k));
     b.onclick=()=>{homeFilter=k;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();};chips.append(b);});
   const chipb=(ic,label,cls,fn)=>{const b=aria(el('button','chipb'+(cls?' '+cls:'')),label);b.append(icon(ic),el('span','lbl',label));b.onclick=fn;return b;};
   tools.append(sw,chips,chipb('shuffle',t('surprise'),'gold',()=>{const pool=D.filter(c=>!c.closed&&(p!=='open'||!myChoices[c.id]));const c=(pool.length?pool:D)[Math.floor(Math.random()*(pool.length||D.length))];if(c)location.hash='#/'+c.id;}));
-  if(cfg.predOn!==false)tools.append(chipb('trophy',t('lb'),0,openLeaderboard));
+  if(cfg.predOn!==false)tools.append(chipb('chart',t('lb'),0,openLeaderboard));
   main.append(tools);
   const g=el('div','grid'),empty=el('p','empty',t('noMatch'));empty.hidden=true;
   D.forEach((c,i)=>{
@@ -463,12 +527,13 @@ function home(){
     a.style.setProperty('--d',((i*370)%2400)+'ms');
     a.dataset.n=c.name.toLowerCase();a.dataset.d=voted?'1':'0';
     const b=el('span','tbadge');b.append(icon(catIcon(c.name)));
-    a.append(b,el('span','tn',c.name));
+    const tn=el('span','tn',c.name);tn.lang='en';a.append(b,tn);
+    const w=p==='revealed'?winnerOf(c):null;if(w){const wn=el('span','tw',w.name);wn.lang='en';a.append(wn);}
     if(voted){const d=el('span','done');d.append(icon('check'),el('span','sr',t('voted')));a.append(d);}
     tilt(a);g.append(a);});
   function apply(){const v=q.value.trim().toLowerCase();let n=0;
     [...g.children].forEach(a=>{const okq=a.dataset.n.includes(v),okf=homeFilter==='all'||(homeFilter==='done'?a.dataset.d==='1':a.dataset.d==='0');a.hidden=!(okq&&okf);if(!a.hidden)n++;});
-    empty.hidden=n>0;}
+    empty.hidden=n>0;if(v||homeFilter!=='all')say(n?'':t('noMatch'));}
   q.oninput=apply;apply();main.append(g,empty);
   if(msgText){const m=el('div');m.id='msg';m.setAttribute('role','status');m.textContent=msgText;main.append(m);}
   main.append(aboutSection());
@@ -498,28 +563,40 @@ function cat(c){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{pi.style.width=(D.length?done*100/D.length:0)+'%';}));
   pos.append(el('span',0,t('catn')+' '+(idx+1)+' / '+D.length),pb,el('span',0,done+'/'+D.length+' '+t('voted')));
   top.append(bk,pos);main.append(top);
-  const hd=el('div','chd'),ci=el('div','cicon');ci.append(icon(catIcon(c.name)));hd.append(ci,el('h1',0,c.name));main.append(hd);
+  const hd=el('div','chd'),ci=el('div','cicon'),h1=el('h1',0,c.name);h1.lang='en';ci.append(icon(catIcon(c.name)));hd.append(ci,h1);main.append(hd);
   const stIc=p==='revealed'?'trophy':p==='paused'?'pause':p==='closed'||c.closed?'lock':voted?'check':'vote';
   main.append(withIcon('p','status',stIc,p==='revealed'?t('revealed'):p==='paused'?t('paused'):p==='closed'?t('closed'):c.closed?t('catclosed'):voted?t('changeok'):t('pick')));
-  if(open&&hov)main.append(el('p','tip',t('keys')));
-  if(open&&cfg.predOn!==false)main.append(el('p','tip',t('predTip')));
-  const list=el('div','list'),cards={},sels={},preds={},btn=el('button','vote'),btnTxt=el('span');btn.append(icon('vote'),btnTxt);
-  const label=()=>{const sl=c.noms.find(n=>n.id===pending);btnTxt.textContent=(voted?t('change'):t('vote'))+(sl&&sl.id!==voted?' · '+sl.name:'');btn.disabled=!pending||pending===voted;};
-  const paintSel=()=>{Object.keys(cards).forEach(id=>{cards[id].classList.toggle('sel',id===pending);if(sels[id])sels[id].setAttribute('aria-pressed',String(id===pending));});label();};
-  const paintPred=()=>Object.keys(preds).forEach(id=>{const on=myPreds[c.id]===id;preds[id].setAttribute('aria-pressed',String(on));preds[id].lastChild.textContent=on?t('predicted'):t('predict');});
+  if(open&&hov)main.append(el('p','tip keys',t('keys')));
+  if(open&&cfg.predOn!==false){const pt=el('p','tip pred');pt.append(icon('sparkles'),el('span',0,t('predTip')));main.append(pt);}
+  // Two different looks: "picked" (dashed, not saved yet) and "voted" (solid gold + check).
+  const list=el('div','list'),cards={},sels={},preds={},btn=el('button','vote'),btnTxt=el('span'),btnIc=el('span','bi'),amsg=el('p','actmsg');btn.append(btnIc,btnTxt);
+  let busy=false,warned=false;
+  const nm_=id=>(c.noms.find(n=>n.id===id)||{}).name||'';
+  const label=()=>{
+    const fresh=pending&&pending!==voted;
+    btnIc.replaceChildren(icon(busy?'refresh':fresh||!voted?'vote':home_?'check':'right'));
+    btnTxt.textContent=busy?t('saving')+'…':fresh?(voted?t('change'):t('vote')):voted?(home_?t('finish'):t('next')):t('vote');
+    btn.setAttribute('aria-disabled',String(busy));btn.classList.toggle('busy',busy);btn.classList.toggle('ghost',!fresh&&!voted);
+    if(!busy){amsg.className='actmsg'+(fresh?' warn':'');amsg.textContent=fresh?t('yourPick',{x:nm_(pending)}):voted?t('votedFor',{x:nm_(voted)}):t('pick');}
+  };
+  const paintSel=()=>{Object.keys(cards).forEach(id=>{const on=id===pending&&id!==voted;cards[id].classList.toggle('sel',on);if(sels[id])sels[id].setAttribute('aria-pressed',String(id===pending||(!pending&&id===voted)));});label();};
+  const paintPred=()=>Object.keys(preds).forEach(id=>{const on=myPreds[c.id]===id,p_=preds[id];p_.setAttribute('aria-pressed',String(on));p_.replaceChildren(icon(on?'check':'sparkles'),el('span',0,on?t('predicted'):t('predict')));p_.setAttribute('aria-label',(on?t('predicted'):t('predict'))+': '+nm_(id));});
   const togglePred=async nm=>{
     const had=myPreds[c.id]===nm.id;
     if(had)delete myPreds[c.id];else myPreds[c.id]=nm.id;
-    sfx('pop');paintPred();
+    sfx('pop');paintPred();if(!had)toast(t('predSaved'),null,'sparkles');
     if(online){
       const r=had?await sb.from('predictions').delete().eq('category_id',c.id):await sb.from('predictions').upsert({category_id:c.id,nominee_id:nm.id,updated_at:new Date().toISOString()},{onConflict:'voter_id,category_id'});
       if(r.error){toast(await explainRejection(r.error),null,'alert');await loadData();paintPred();}
     }
   };
-  const choose=(nm,e)=>{pending=nm.id;sfx('tick');paintSel();if(e&&e.clientX)burst(e.clientX,e.clientY);};
+  const choose=(nm,e)=>{pending=nm.id;warned=false;sfx('tick');paintSel();say(t('yourPick',{x:nm.name}));if(e&&e.clientX)burst(e.clientX,e.clientY);};
+  // leaving with an unsaved pick: warn once, a second try leaves
+  const leave=href=>{if(pending&&pending!==voted&&!warned){warned=true;amsg.className='actmsg warn';amsg.textContent=t('unsaved',{x:nm_(pending)});say(amsg.textContent);act.classList.remove('flash');void act.offsetWidth;act.classList.add('flash');return;}
+    if(home_&&voted&&!D.some(x=>!myChoices[x.id]&&!x.closed))toast(t('allDone'),null,'trophy');location.hash=href;};
   const noms=p==='revealed'?[...c.noms].sort((a,b)=>(cc[b.id]||0)-(cc[a.id]||0)):c.noms;
   noms.forEach((nm,i)=>{
-    const x=el('div','g'+(open?' can':'')+(w&&w.id===nm.id?' win':'')+(justVoted===c.id&&voted===nm.id?' pop':''));
+    const x=el('div','g'+(open?' can':'')+(voted===nm.id?' voted':'')+(w&&w.id===nm.id?' win':'')+(justVoted===c.id&&voted===nm.id?' pop':''));
     x.style.animationDelay=(i*70)+'ms';
     if(open){const s=aria(el('button','gsel'),t('select')+': '+nm.name);s.setAttribute('aria-pressed','false');s.onclick=e=>choose(nm,e);x.append(s);sels[nm.id]=s;}
     const ck=el('span','chk');ck.setAttribute('aria-hidden','true');ck.append(icon('check'));x.append(ck);
@@ -527,9 +604,9 @@ function cat(c){
     if(nm.img&&safeUrl(nm.img)!=='#'){
       const im=el('img');im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';
       im.onload=()=>{im.classList.add('ld');gi.classList.add('ld');};
-      im.onerror=()=>{im.remove();gi.classList.add('ld','ph');gi.prepend(ini(nm.name));};
+      im.onerror=()=>{im.remove();gi.classList.add('ld','ph');gi.prepend(initials(nm.name));};
       im.src=nm.img;gi.append(im);
-    }else{gi.classList.add('ld','ph');gi.append(ini(nm.name));}
+    }else{gi.classList.add('ld','ph');gi.append(initials(nm.name));}
     if(open&&hov&&i<9){const k=el('span','kb',String(i+1));k.setAttribute('aria-hidden','true');gi.append(k);}
     if(p==='revealed'&&tot&&i<3)gi.append(medal(i+1));
     const ga=el('div','gact');
@@ -538,7 +615,7 @@ function cat(c){
     if(nm.link){const tb=el('button','pill trl');tb.append(icon('play'),el('span',0,t('trailer')));tb.setAttribute('aria-label',t('trailer')+': '+nm.name);
       tb.onclick=e=>{e.stopPropagation();openTrailer(nm);};ga.append(tb);}
     if(ga.children.length)gi.append(ga);
-    const body=el('div','gbody');body.append(el('b','gn',nm.name));
+    const body=el('div','gbody'),gn=el('b','gn',nm.name);gn.lang='en';body.append(gn);
     if(nm.desc)body.append(el('p','gdesc',nm.desc));
     const full=el('div','gfull'),tags=el('div','tags');
     if(p==='revealed'){
@@ -561,43 +638,57 @@ function cat(c){
   const al=el('label','autoc'),ai=el('input');ai.type='checkbox';ai.checked=auto;
   ai.onchange=()=>{auto=ai.checked;try{localStorage.setItem('auto',auto?'1':'0');}catch(e){}};
   al.append(ai,document.createTextNode(t('auto')));
-  const act=el('div','act');if(open)act.append(btn,al);
-  const msg=el('div');msg.id='msg';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
-  msg.textContent=msgText||(p==='closed'&&voted?t('locked')+fmt(cfg.reveal):'');
+  const act=el('div','act');if(open)act.append(amsg,btn,al);
+  const msg=el('div');msg.id='msg';
+  msg.textContent=p==='closed'&&voted?t('locked')+fmt(cfg.reveal):(!open&&msgText)||'';
+  if(msgText&&open){amsg.textContent=msgText;}
+  // The main button is never dead: no pick -> hint, saved -> go to the next category.
   btn.onclick=async()=>{
-    if(!pending)return;
+    if(busy)return;
+    if(!(pending&&pending!==voted)){
+      if(voted){location.hash=goNext;return;}
+      amsg.className='actmsg warn';amsg.textContent=t('pickFirst');say(t('pickFirst'));act.classList.remove('flash');void act.offsetWidth;act.classList.add('flash');
+      const f=list.querySelector('.gsel');if(f)f.focus();return;
+    }
+    const choice=pending;
     if(online){
-      btn.disabled=true;btn.classList.add('busy');btnTxt.textContent=t('saving')+'…';   // instant feedback: saving can take a few seconds
-      const {error}=await sb.from('votes').upsert({category_id:c.id,choice:pending,updated_at:new Date().toISOString()},{onConflict:'voter_id,category_id'});
-      if(error){btn.classList.remove('busy');label();msgText=navigator.onLine?await explainRejection(error):t('offline');msg.textContent=msgText;return;}
-      myChoices[c.id]=pending;msgText=t('saved');confetti();sfx('vote');
+      busy=true;label();   // instant feedback: saving can take a few seconds
+      const save=sb.from('votes').upsert({category_id:c.id,choice,updated_at:new Date().toISOString()},{onConflict:'voter_id,category_id'});
+      const timeout=new Promise(r=>setTimeout(()=>r({error:{message:'timeout'}}),15000));
+      const {error}=await Promise.race([save,timeout]);
+      busy=false;
+      if(error){label();amsg.className='actmsg err';amsg.textContent=await explainRejection(error);say(amsg.textContent);return;}
+      myChoices[c.id]=choice;msgText=t('saved');confetti();sfx('vote');
       loadData();   // refresh totals in the background; the vote is already saved
-    }else{myChoices[c.id]=pending;msgText=t('noSave');sfx('vote');}
-    justVoted=c.id;route();
+    }else{myChoices[c.id]=choice;msgText=t('noSave');sfx('vote');}
+    say(msgText);justVoted=c.id;pending=null;route({still:true});
+    const nb=document.querySelector('.act .vote');if(nb)nb.focus({preventScroll:true});
     if(auto)setTimeout(()=>{if(location.hash==='#/'+c.id)location.hash=goNext;},1300);
   };
-  const nav=el('nav','nav');nav.setAttribute('aria-label','Categories');
-  const pa=el('a','navb');pa.append(icon('left'),el('span',0,t('prev')));pa.href='#/'+prv.id;
+  const nav=el('nav','nav');nav.setAttribute('aria-label',t('catsNav'));
+  const pa=el('a','navb');pa.append(icon('left'),el('span',0,t('prev')));pa.href='#/'+prv.id;pa.onclick=e=>{e.preventDefault();leave(pa.getAttribute('href'));};
   const na=el('a','navb'+(voted?' gold':''));na.append(el('span',0,home_?t('finish'):(voted?t('cont'):p==='open'?t('skip'):t('next'))),icon(home_?'check':'right'));
-  na.href=goNext;nav.append(pa,na);
+  na.href=goNext;na.onclick=e=>{e.preventDefault();leave(goNext);};nav.append(pa,na);
   main.append(list,act,msg,nav,el('p','swipe-hint',t('swipe')));
   app.append(main,footer());
   justVoted=null;checkBadges();
   // keyboard shortcuts (ignored while a dialog is open or when typing)
+  // shortcuts only while focus is on the page itself or a nominee card (never in fields, menus or other buttons)
   catKey=e=>{
     if(document.querySelector('.modal')||e.altKey||e.ctrlKey||e.metaKey)return;
-    if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||''))return;
-    if(e.key==='ArrowRight')location.hash=goNext;
-    else if(e.key==='ArrowLeft')location.hash='#/'+prv.id;
-    else if(open&&/^[1-9]$/.test(e.key)){const n=c.noms[+e.key-1];if(n)choose(n);}
-    else if(open&&e.key==='Enter'&&pending&&pending!==voted&&!/BUTTON|A/.test(e.target.tagName||'')){btn.click();}
+    const tg=e.target,onCard=tg.classList&&tg.classList.contains('gsel'),onPage=tg===document.body||tg.id==='main';
+    if(!onCard&&!onPage)return;
+    if(e.key==='ArrowRight')leave(goNext);
+    else if(e.key==='ArrowLeft')leave('#/'+prv.id);
+    else if(open&&/^[1-9]$/.test(e.key)){const n=c.noms[+e.key-1];if(n){choose(n);if(sels[n.id])sels[n.id].focus();}}
+    else if(open&&e.key==='Enter'&&pending&&pending!==voted){e.preventDefault();btn.click();}
   };
   document.addEventListener('keydown',catKey);
   // swipe between categories on touch screens
   let sx=null,sy=0,st=0;
-  app.ontouchstart=e=>{if(e.touches.length!==1||e.target.closest('.act,.umenu,input')){sx=null;return;}sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();};
+  app.ontouchstart=e=>{if(e.touches.length!==1||e.target.closest('.act,.umenu,input,.pill')){sx=null;return;}sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();};
   app.ontouchend=e=>{if(sx==null)return;const tc=e.changedTouches[0],dx=tc.clientX-sx,dy=tc.clientY-sy;sx=null;
-    if(Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.6&&Date.now()-st<700)location.hash=dx<0?goNext:'#/'+prv.id;};
+    if(Math.abs(dx)>90&&Math.abs(dy)<Math.abs(dx)*.4&&Date.now()-st<600)leave(dx<0?goNext:'#/'+prv.id);};
 }
 
 // ---- live reveal ----
@@ -606,34 +697,40 @@ function reveal(){
   if(revealOff)revealOff();   // never stack two key listeners (route() can run twice on load)
   const seq=[...D].reverse(); // Game of the Year comes last
   if(phase()!=='revealed'){location.hash='#/';return;}
-  const stage=el('div','stage');stage.setAttribute('role','region');stage.setAttribute('aria-live','polite');stage.setAttribute('aria-label',t('live'));
+  const stage=el('main','stage');stage.id='main';stage.tabIndex=-1;
+  const touch=matchMedia('(hover:none)').matches;
   const draw=()=>{
     stage.innerHTML='';
-    const x=withIcon('a','x','x','Esc');x.href='#/';x.setAttribute('aria-label',t('close'));x.onclick=e=>e.stopPropagation();stage.append(x);
+    const x=withIcon('a','x','x',touch?t('exit'):t('exit')+' (Esc)');x.href='#/';x.onclick=e=>e.stopPropagation();stage.append(x,el('h1','sr',t('live')));
+    try{sessionStorage.setItem('reveal',ri+','+rs);}catch(e){}
     if(ri>=seq.length){
       stage.append(el('div','eyebrow','Phantom Awards 2026'),el('h2',0,t('thanks')),link('YouTube · DePhantom தமிழ்',CHANNEL_URL,'youtube'));return;
     }
-    const c=seq[ri];
-    stage.append(el('div','eyebrow','Phantom Awards 2026'),el('h2',0,c.name));
-    if(rs===0){stage.append(el('div','q',t('and')));}
+    const c=seq[ri],ci=el('div','cicon');ci.append(icon(catIcon(c.name)));
+    stage.append(ci,el('div','eyebrow','Phantom Awards 2026'),el('h2',0,c.name));
+    if(rs===0){stage.append(el('div','q',t('and')));say(c.name+'. '+t('and'));}
     else{
       const w=winnerOf(c);
       if(w&&w.img&&safeUrl(w.img)!=='#'){const im=el('img','wimg');im.src=w.img;im.alt=w.name;im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();stage.append(im);}
-      stage.append(el('div','w',w?w.name:t('none')));
+      stage.append(el('div','w',w?w.name:t('none')));say(w?w.name+', '+w.pct+'%':t('none'));
       if(w)stage.append(el('div','st',w.pct+'% · '+w.v+' '+t('votes')));
       if(w){const ru=rankOf(c).filter(r=>r.nm.id!==w.id&&r.v>0).slice(0,2);
         if(ru.length){const e=el('div','ru');ru.forEach((r,k)=>{const s=el('span');s.append(medal(k+2),document.createTextNode(r.nm.name+' · '+r.pct+'%'));e.append(s);});stage.append(e);}}
       if(PICKS[c.name]&&w&&PICKS[c.name]===w.name)stage.append(withIcon('div','st','star',t('pickTag')));
     }
-    stage.append(el('div','hint',(ri+1)+' / '+seq.length+' · '+t('click')));
+    const nb=el('button','rnext');nb.append(el('span',0,t('cont')),icon('right'));nb.onclick=e=>{e.stopPropagation();next();};
+    stage.append(nb,el('div','hint',(ri+1)+' / '+seq.length+(touch?'':' · '+t('click'))));
+    requestAnimationFrame(()=>nb.focus({preventScroll:true}));
   };
   const next=()=>{if(ri>=seq.length)return;if(rs===0)rs=1;else{rs=0;ri++;}draw();if(rs===1&&ri<seq.length){confetti();sfx('badge');}};
+  const back=()=>{if(rs===1)rs=0;else if(ri>0){ri--;rs=1;}draw();};
   stage.onclick=next;
-  const key=e=>{if(e.key==='Escape'){location.hash='#/';}else if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();next();}};
+  const key=e=>{if(e.key==='Escape'){location.hash='#/';}else if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();next();}else if(e.key==='ArrowLeft'){e.preventDefault();back();}};
   document.addEventListener('keydown',key);
   const off=()=>{document.removeEventListener('keydown',key);window.removeEventListener('hashchange',off);revealOff=null;};revealOff=off;
   window.addEventListener('hashchange',off);
-  ri=0;rs=0;app.innerHTML='';app.append(stage);draw();
+  ri=0;rs=0;try{const v=(sessionStorage.getItem('reveal')||'').split(',').map(Number);if(v.length===2&&v[0]<=seq.length){ri=v[0];rs=v[1]?1:0;}}catch(e){}   // resume where you were
+  app.innerHTML='';app.append(stage);draw();
 }
 
 function confetti(){
@@ -653,7 +750,7 @@ function orbs(h){h.append(el('i','orb o1'),el('i','orb o2'),el('i','orb o3'));}
 
 // ---- loading skeleton and error screen ----
 function skeleton(){
-  app.innerHTML='';const w=el('div');w.setAttribute('aria-busy','true');w.setAttribute('aria-label',t('loading'));
+  app.innerHTML='';const w=el('div');w.setAttribute('role','status');w.setAttribute('aria-busy','true');w.append(el('span','sr',t('loading')+'…'));
   const sk=(cls,css)=>{const e=el('div','sk '+(cls||''));if(css)e.style.cssText=css;return e;};
   const top=el('div','sk-top'),br=el('div','sk-brand');br.append(sk('sk-c'),sk('sk-l','width:150px'));top.append(br,sk(0,'width:130px;height:38px;border-radius:999px'));
   const hero=el('div','sk-hero');hero.append(sk('sk-l','width:180px;height:11px'),sk(0,'width:min(80%,460px);height:56px'),sk(0,'width:110px;height:22px'),sk('sk-l','width:min(70%,300px)'));
@@ -666,21 +763,21 @@ function errorPage(){
   b.append(icon(navigator.onLine?'alert':'wifiOff'),el('h2',0,t('errTitle')),el('p',0,t('errBody')));
   if(fatal){const d=el('p',0,fatal);d.style.cssText='font-size:12px;opacity:.8';b.append(d);}
   const r=el('div','row'),re=el('button','vote');re.append(icon('refresh'),el('span',0,t('retry')));re.onclick=()=>location.reload();
-  const br=el('button','navb');br.append(el('span',0,t('browse')));br.onclick=()=>{fatal='';online=false;msgText=t('noSave');route();};
-  r.append(re,br);b.append(r);app.append(b);
+  r.append(re);b.append(r);app.append(b);re.focus();
 }
 
 // ---- consent + login ----
 function consentBox(){
   const l=el('label','cons');
-  l.innerHTML='<input type="checkbox" id="agree"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and I am 13 or older (under 18: with permission from a parent or guardian).<br><i>Saya bersetuju dengan <a href="terms.html#ms" target="_blank" rel="noopener">Terma</a> dan <a href="privacy.html#ms" target="_blank" rel="noopener">Dasar Privasi</a>, dan saya berumur 13 tahun ke atas (bawah 18 tahun: dengan kebenaran ibu bapa atau penjaga).</i></span>';
+  l.innerHTML='<input type="checkbox" id="agree"><span><span lang="en">I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and I am 13 or older (under 18: with permission from a parent or guardian).</span><br><i lang="ms">Saya bersetuju dengan <a href="terms.html#ms" target="_blank" rel="noopener">Terma</a> dan <a href="privacy.html#ms" target="_blank" rel="noopener">Dasar Privasi</a>, dan saya berumur 13 tahun ke atas (bawah 18 tahun: dengan kebenaran ibu bapa atau penjaga).</i>'
+   +(lang==='ta'?'<br><span lang="ta">விதிமுறைகளையும் தனியுரிமைக் கொள்கையையும் ஏற்கிறேன்; எனக்கு 13 வயது அல்லது அதற்கு மேல் (18-க்குக் கீழ் என்றால் பெற்றோர் அல்லது பாதுகாவலர் அனுமதியுடன்).</span>':'')+'</span>';
   return l;
 }
 function privacyNotice(){
   const d=el('details','pn');
-  d.innerHTML='<summary>Privacy notice · Notis Privasi</summary><div>'
-   +'<b>English.</b> We collect your <b>name, email address and profile picture</b> from your Google account, and your <b>votes and predictions</b>, to verify one vote per person and run the awards, predictions and leaderboard. Giving this data is <b>voluntary</b>, but you cannot vote without it. We keep it until <b>90 days after the results are announced</b>, then delete it (anonymous totals are kept). You can ask to see, correct or delete your data at any time from the profile menu or by emailing <a href="mailto:jeeven1604@gmail.com">jeeven1604@gmail.com</a> (Jeeventhiran, DePhantom தமிழ், data controller). Service providers: Google, Supabase, GitHub, jsDelivr and Google Fonts. No ads, no analytics, no marketing emails. You must be 13 or older. Full policy: <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.'
-   +'<hr><b>Bahasa Malaysia.</b> Kami mengumpul <b>nama, alamat e-mel dan gambar profil</b> daripada akaun Google anda, serta <b>undi dan ramalan</b> anda, untuk mengesahkan satu undi bagi setiap orang dan mengendalikan anugerah, ramalan dan papan pendahulu. Pemberian data ini adalah <b>secara sukarela</b>, tetapi anda tidak boleh mengundi tanpanya. Kami menyimpannya sehingga <b>90 hari selepas keputusan diumumkan</b>, kemudian memadamkannya (jumlah tanpa nama dikekalkan). Anda boleh meminta untuk melihat, membetulkan atau memadam data anda pada bila-bila masa melalui menu profil atau dengan e-mel kepada <a href="mailto:jeeven1604@gmail.com">jeeven1604@gmail.com</a> (Jeeventhiran, DePhantom தமிழ், pengawal data). Penyedia perkhidmatan: Google, Supabase, GitHub, jsDelivr dan Google Fonts. Tiada iklan, tiada analitik, tiada e-mel pemasaran. Anda mesti berumur 13 tahun ke atas. Dasar penuh: <a href="privacy.html#ms" target="_blank" rel="noopener">Dasar Privasi</a>.'
+  d.innerHTML='<summary><span lang="en">Privacy notice</span> · <span lang="ms">Notis Privasi</span></summary><div><div lang="en">'
+   +'<b>English.</b> We collect your <b>name, email address and profile picture</b> from your Google account, and your <b>votes and predictions</b>, to verify one vote per person and run the awards, predictions and leaderboard. Giving this data is <b>voluntary</b>, but you cannot vote without it. We keep it until <b>90 days after the results are announced</b>, then delete it (anonymous totals are kept). You can ask to see, correct or delete your data at any time from the account menu (your picture, top right) or by emailing <a href="mailto:jeeven1604@gmail.com">jeeven1604@gmail.com</a> (Jeeventhiran, DePhantom தமிழ், data controller). Service providers: Google, Supabase, GitHub, jsDelivr and Google Fonts. No ads, no analytics, no marketing emails. You must be 13 or older (under 18: with a parent\'s or guardian\'s permission). Full policy: <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</div>'
+   +'<hr><div lang="ms"><b>Bahasa Malaysia.</b> Kami mengumpul <b>nama, alamat e-mel dan gambar profil</b> daripada akaun Google anda, serta <b>undi dan ramalan</b> anda, untuk mengesahkan satu undi bagi setiap orang dan mengendalikan anugerah, ramalan dan papan pendahulu. Pemberian data ini adalah <b>secara sukarela</b>, tetapi anda tidak boleh mengundi tanpanya. Kami menyimpannya sehingga <b>90 hari selepas keputusan diumumkan</b>, kemudian memadamkannya (jumlah tanpa nama dikekalkan). Anda boleh meminta untuk melihat, membetulkan atau memadam data anda pada bila-bila masa melalui menu akaun (gambar anda, penjuru kanan atas) atau dengan e-mel kepada <a href="mailto:jeeven1604@gmail.com">jeeven1604@gmail.com</a> (Jeeventhiran, DePhantom தமிழ், pengawal data). Penyedia perkhidmatan: Google, Supabase, GitHub, jsDelivr dan Google Fonts. Tiada iklan, tiada analitik, tiada e-mel pemasaran. Anda mesti berumur 13 tahun ke atas (bawah 18 tahun: dengan kebenaran ibu bapa atau penjaga). Dasar penuh: <a href="privacy.html#ms" target="_blank" rel="noopener">Dasar Privasi</a>.</div>'
    +'</div>';
   return d;
 }
@@ -695,15 +792,15 @@ function consentPage(){
   const go=el('button','gbtn'),m=el('p','sub');m.setAttribute('role','status');go.append(el('span',0,'Continue · Teruskan'));go.disabled=true;
   agree.onchange=()=>{go.disabled=!agree.checked;};
   go.onclick=async()=>{go.disabled=true;const r=await sb.rpc('record_consent');
-    if(r.error){m.textContent=r.error.message;go.disabled=false;return;}
+    if(r.error){m.textContent=t('errGeneric');go.disabled=false;return;}
     try{localStorage.removeItem('consent_pending');}catch(e){}needConsent=false;route();};
   const so=el('button','lnk','Sign out · Log keluar');so.onclick=async()=>{await sb.auth.signOut();location.reload();};
   const im=el('img','hlogo');im.src=LOGO;im.alt='';
-  card.append(im,el('h1','title','One last step'),el('p','tagline','Satu langkah lagi · Please agree to continue / Sila bersetuju untuk meneruskan'),cons,go,m,privacyNotice(),so);
+  card.append(im,el('h1','title','One last step · Satu langkah lagi'),el('p','tagline','Please agree to continue · Sila bersetuju untuk meneruskan'),cons,go,m,privacyNotice(),so);
   h.append(card);app.append(h);
 }
 async function checkConsent(){
-  const need=cfg.consent||'2026-10';
+  const need=cfg.consent||'2026-11';
   const r=await sb.from('consents').select('version').maybeSingle();
   if(r.data&&r.data.version===need){needConsent=false;return;}
   let pend=false;try{pend=localStorage.getItem('consent_pending')==='1';}catch(e){}
@@ -716,17 +813,22 @@ function loginPage(){
   const chips=el('div','chips');
   [['list',D.length+' '+t('cats')],['radio',t('chipLive')],['heart',t('chipFree')]].forEach(([ic,x])=>chips.append(withIcon('span','chip',ic,x)));
   const b=el('button','gbtn');const gi=el('span');gi.innerHTML=GSVG;b.append(gi,el('span',0,t('google')));
-  const m=el('p','sub'),cons=consentBox(),agree=cons.querySelector('input'),hint=el('p','hint','Tick the box to continue · Sila tanda kotak untuk teruskan');
+  const m=el('p','sub'),cons=consentBox(),agree=cons.querySelector('input'),hint=el('p','hint',t('tickHint'));
   m.setAttribute('role','status');
   b.disabled=true;agree.onchange=()=>{b.disabled=!agree.checked;hint.style.visibility=agree.checked?'hidden':'visible';};
   b.onclick=async()=>{if(!agree.checked)return;b.disabled=true;try{localStorage.setItem('consent_pending','1');}catch(e){}
     const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
-    if(error){m.textContent=error.message;b.disabled=false;}};
-  card.append(el('p','tagline',t('tag')),chips,cons,hint,b,m,privacyNotice(),el('p','fine',t('loginNote')));
+    if(error){m.textContent=t('errGeneric');b.disabled=false;}};
+  // Google blocks sign-in inside in-app browsers (Instagram, Facebook, TikTok...): say so up front
+  const inApp=PA.inAppBrowser();
+  const warn=inApp?withIcon('div','inapp','alert',t('inApp')):null;
+  if(warn){const cp=el('button','lnk',t('copyLink'));cp.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);cp.textContent=t('copied');}catch(e){}};warn.append(cp);}
+  card.append(el('p','tagline',t('tag')),chips);if(warn)card.append(warn);card.append(cons,hint,b,m,privacyNotice(),el('p','fine',t('loginNote')));
   const f=el('footer','hfoot');f.append(link('YouTube',CHANNEL_URL));
   if(hasDiscord)f.append(link('Discord',safeUrl(DISCORD_URL)));
   f.append(link(t('privacyL'),'privacy.html'),link(t('termsL'),'terms.html'),link(t('contact'),'mailto:'+CONTACT));
   const hw=el('div','hlw');hw.append(themeBtn(loginPage),langBtn(loginPage));h.append(hw,card,f);app.append(h);
+  try{if(sessionStorage.getItem('deleted')){sessionStorage.removeItem('deleted');toast(t('deleted'),null,'check');}}catch(e){}
 }
 
 // ---- router ----
@@ -735,8 +837,9 @@ function fitBar(){ // keep page content clear of the docked vote bar on phones
   const hgt=a&&a.children.length&&getComputedStyle(a).position==='fixed'?a.offsetHeight:0;
   document.documentElement.style.setProperty('--bar-h',hgt+'px');
 }
-function route(){
+function route(o){
   if(catKey){document.removeEventListener('keydown',catKey);catKey=null;}
+  app.classList.toggle('still',!!(o&&o.still));
   app.ontouchstart=app.ontouchend=null;
   if(fatal)return errorPage();
   if(needLogin)return loginPage();
@@ -746,10 +849,14 @@ function route(){
   const c=D.find(x=>x.id===id);
   if(c)cat(c);else home();
   fitBar();
-  const rk=location.hash,fresh=rk!==lastRoute;lastRoute=rk;
-  if(fresh){app.classList.remove('rt');void app.offsetWidth;app.classList.add('rt');}
+  document.title=(c?c.name+' · ':'')+'Phantom Awards 2026 · DePhantom தமிழ்';
+  const rk=location.hash,fresh=rk!==lastRoute,first=lastRoute===null;lastRoute=rk;
+  if(fresh){app.classList.remove('rt');void app.offsetWidth;app.classList.add('rt');if(!first){const m=document.getElementById('main');if(m)m.focus({preventScroll:true});}}
 }
-window.addEventListener('hashchange',async()=>{pending=null;msgText='';await loadData();route();window.scrollTo(0,0);});
+// Show the next page at once from memory; refresh from the server in the background when the data is old.
+let loadedAt=0;
+async function refresh(){const h=location.hash;loadedAt=Date.now();await loadData();if(location.hash===h&&!pending&&!/^#\/[a-z0-9-]+/.test(h))route({still:true});}
+window.addEventListener('hashchange',()=>{pending=null;msgText='';route();window.scrollTo(0,0);if(online&&Date.now()-loadedAt>30000)refresh();});
 window.addEventListener('resize',()=>{clearTimeout(window.__fb);window.__fb=setTimeout(fitBar,150);});
 window.addEventListener('offline',()=>{if(!needLogin&&!needConsent&&!fatal&&location.hash!=='#/reveal')route();});
 window.addEventListener('online',async()=>{if(needLogin||needConsent||fatal||location.hash==='#/reveal')return;await loadData();route();});
@@ -794,7 +901,8 @@ function startBg(){
   const N=Math.min(60,Math.floor(innerWidth/(small?26:22))),LINK=small?9000:14000;
   for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6});
   (function f(){
-    if(!document.hidden){
+    if(document.documentElement.dataset.motion==='off')x.clearRect(0,0,W,H);
+    else if(!document.hidden){
       x.clearRect(0,0,W,H);
       const nw=performance.now(),lt=document.documentElement.dataset.theme==='light';
       if(!star&&nw>nextStar){star={x:Math.random()*W*.8,y:Math.random()*H*.4,vx:9+Math.random()*5,vy:4+Math.random()*3,life:1};nextStar=nw+5000+Math.random()*6000;}
@@ -823,9 +931,13 @@ startBg();
     sb=makeClient({auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
     const {data:{session},error}=await sb.auth.getSession();
     if(error)throw error;
-    if(!session||session.user.is_anonymous){needLogin=true;route();return;}
+    if(!session||session.user.is_anonymous){
+      // Public data (categories, dates, revealed totals) needs no account: after the reveal anyone can watch.
+      guest=true;online=true;const ok=await loadData();loadedAt=Date.now();
+      needLogin=!ok||phase()!=='revealed';route();return;
+    }
     user=session.user;online=true;
-    if(!await loadData()){fatal=navigator.onLine?'The server did not respond.':t('offline');route();return;}
-    await checkConsent();route();
+    if(!await loadData()){fatal=navigator.onLine?t('noServer'):t('offline');route();return;}
+    loadedAt=Date.now();await checkConsent();route();
   }catch(e){fatal=e.message||String(e);route();}
 })();

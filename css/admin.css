@@ -1,6 +1,6 @@
 /* Phantom Awards · admin dashboard */
 :root{--bg:#060409;--bg2:#26104d;--card:#110a1f;--card2:#170e2a;--text:#f5f2ff;--mute:#a99fcc;--acc:#a855f7;--gold:#f5c542;--line:rgba(168,85,247,.2);--line2:rgba(168,85,247,.45);--red:#f87171;--green:#34d399;
-  --r:14px;--f-display:'Cinzel',Georgia,serif;--f-body:'Inter',system-ui,-apple-system,'Segoe UI','Noto Sans Tamil',sans-serif;color-scheme:dark}
+  --r:14px;--f-display:'Cinzel',Georgia,'Noto Sans Tamil',serif;--f-body:'Inter',system-ui,-apple-system,'Segoe UI','Noto Sans Tamil',sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,var(--bg2),var(--bg) 55%) fixed,var(--bg);color:var(--text);font:400 14px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1240px;margin:0 auto;padding:18px 18px 60px}
@@ -80,3 +80,9 @@ input.code{font:700 24px/1 ui-monospace,Consolas,monospace;letter-spacing:.4em;t
 .secret summary{cursor:pointer;color:#d8b4fe}
 .secret code{display:block;margin-top:8px;padding:8px;background:var(--card2);border-radius:8px;word-break:break-all;color:var(--text);user-select:all}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* design pass: visible field borders, link-style row buttons, reorder icons */
+button,select,input{border-color:#8b5cf6}
+button.link{background:none;border:0;padding:0;color:var(--text);font-weight:600;text-align:left;cursor:pointer}
+button.link:hover{color:var(--gold);background:none;text-decoration:underline}
+button.icon .ic{width:14px;height:14px}

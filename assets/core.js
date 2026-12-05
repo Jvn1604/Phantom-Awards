@@ -111,7 +111,10 @@ const I={
  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
  wifiOff:'<path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.52"/><path d="M2 8.82a15 15 0 0 1 4.18-2.64"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/>',
  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
- shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>'
+ shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
+ crest:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v8"/><path d="M8 12h8"/>',
+ wifi:'<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/>',
+ up:'<path d="m18 15-6-6-6 6"/>'
 };
 function icon(name,cls){
   const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -123,9 +126,11 @@ function icon(name,cls){
 }
 // element with a leading icon and a text label
 function withIcon(tag,cls,ic,txt){const e=el(tag,cls);e.append(icon(ic));if(txt!=null&&txt!=='')e.append(el('span',0,txt));return e;}
-// category name -> icon name
-const CAT_ICONS=[[/game of the year/,'trophy'],[/art direction/,'palette'],[/visual/,'eye'],[/direction/,'clapper'],[/narrative/,'book'],[/score|music/,'music'],[/audio/,'volume'],[/performance/,'mic'],[/accessib/,'access'],[/impact/,'heart'],[/ongoing/,'radio'],[/community/,'handshake'],[/debut/,'sprout'],[/independent|indie/,'flask'],[/mobile/,'phone'],[/\bvr\b/,'glasses'],[/action \/|adventure/,'map'],[/action/,'swords'],[/rpg/,'wand'],[/fight/,'zap'],[/family/,'home'],[/remake|remaster/,'refresh'],[/\bsim\b|strategy/,'flag'],[/esport/,'award'],[/sport|racing/,'gauge'],[/multiplayer/,'gamepad'],[/adapt/,'tv'],[/anticipated/,'hourglass'],[/creator/,'video'],[/hidden gem/,'gem'],[/boss/,'crown'],[/hardest/,'skull'],[/co-?op/,'users'],[/roguelike/,'dice'],[/soulslike/,'sword'],[/horror/,'ghost'],[/open world/,'globe'],[/platform/,'mountain'],[/character/,'user'],[/villain/,'mask'],[/trailer/,'film'],[/pc port/,'monitor'],[/value/,'coins']];
+// category name -> icon name. First match wins, so specific patterns go first (Boss Fight before Fighting).
+const CAT_ICONS=[[/game of the year/,'trophy'],[/art direction/,'palette'],[/visual/,'eye'],[/direction/,'clapper'],[/narrative/,'book'],[/score|music/,'music'],[/audio/,'volume'],[/performance/,'mic'],[/accessib/,'access'],[/impact/,'heart'],[/ongoing/,'activity'],[/community/,'handshake'],[/debut/,'sprout'],[/independent|indie/,'flask'],[/mobile/,'phone'],[/\bvr\b/,'glasses'],[/boss/,'crown'],[/action \/|adventure/,'map'],[/action/,'swords'],[/rpg/,'wand'],[/fight/,'zap'],[/family/,'home'],[/remake|remaster/,'refresh'],[/\bsim\b|strategy/,'flag'],[/esports? athlete/,'award'],[/esports? team/,'crest'],[/esport/,'target'],[/sport|racing/,'gauge'],[/multiplayer/,'wifi'],[/adapt/,'tv'],[/anticipated/,'hourglass'],[/creator/,'video'],[/hidden gem/,'gem'],[/hardest/,'skull'],[/co-?op/,'users'],[/roguelike/,'dice'],[/soulslike/,'flame'],[/horror/,'ghost'],[/open world/,'globe'],[/platform/,'mountain'],[/character/,'user'],[/villain/,'mask'],[/trailer/,'film'],[/pc port/,'monitor'],[/value/,'coins']];
 function catIcon(name){const s=String(name).toLowerCase();for(const [r,n] of CAT_ICONS)if(r.test(s))return n;return 'gamepad';}
+// Google blocks sign-in inside in-app browsers (Instagram, Facebook, TikTok, Android webviews)
+function inAppBrowser(){return /FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent||'');}
 
-window.PA=Object.assign(window.PA||{},{C,el,keyGuard,cleanUrl,makeClient,configured,safeUrl,maskEmail,icon,withIcon,catIcon});
+window.PA=Object.assign(window.PA||{},{C,el,keyGuard,cleanUrl,makeClient,configured,safeUrl,maskEmail,icon,withIcon,catIcon,inAppBrowser});
 })();

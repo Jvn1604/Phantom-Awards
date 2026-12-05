@@ -64,6 +64,7 @@ const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
 // Friendly text for database rule errors (input limits, rate limits)
 const dbErr=e=>{const m=(e&&e.message)||String(e);return /check constraint/i.test(m)?'Not saved: a name or text is too long, or a link does not start with https://':m;};
 // Length limits that match the database rules (supabase-setup.sql section 13)
+function labelInputs(){document.querySelectorAll('#app input,#app select').forEach(i=>{if(i.getAttribute('aria-label')||i.closest('label'))return;const l=i.dataset.label||i.placeholder;if(l)i.setAttribute('aria-label',l.replace(/^\+\s*/,''));});}
 function limitInputs(){document.querySelectorAll('#app input[type=text],#app input:not([type])').forEach(i=>{if(i.maxLength>0)return;const p=(i.placeholder||'').toLowerCase();i.maxLength=/link|http|url/.test(p)?1000:/description/.test(p)?500:/closes|announcement/.test(p)?300:120;});}
 const toast=m=>{const s=$('status');if(s)s.textContent=m;};
 
@@ -77,13 +78,17 @@ function mk(id,conf){
   if(typeof Chart==='undefined'){toast('Charts library did not load (ad-blocker?). Numbers and tables still work.');return;}
   conf.options=Object.assign({responsive:true,maintainAspectRatio:false,resizeDelay:150},conf.options||{});
   const old=charts[id];
-  if(old&&old.config.type===conf.type){old.data=conf.data;old.options=conf.options;old.update('none');return;}
+  if(old&&old.config.type===conf.type){old.data=conf.data;old.options=conf.options;old.update('none');chartLabel(id,conf);return;}
   if(old)old.destroy();
   charts[id]=new Chart($(id),conf);
+  chartLabel(id,conf);
 }
+function chartLabel(id,conf){const cv=$(id);if(!cv)return;const L=conf.data.labels||[];
+  const txt=conf.data.datasets.map(d=>(d.label?d.label+': ':'')+L.slice(0,12).map((l,i)=>l+' '+d.data[i]).join(', ')+(L.length>12?' …':'')).join('; ');
+  cv.setAttribute('role','img');cv.setAttribute('aria-label',txt||'Chart');}
 function fillTable(tb,rows,cls){
   tb.innerHTML='';
-  rows.forEach(r=>{const tr=el('tr',cls?cls(r):'');r.cells.forEach(v=>{const td=el('td');if(v&&v.pill){td.append(el('span','pill '+v.pill,v.t));}else td.textContent=String(v);tr.append(td);});if(r.click)tr.onclick=r.click;tb.append(tr);});
+  rows.forEach(r=>{const tr=el('tr',cls?cls(r):'');r.cells.forEach((v,ci)=>{const td=el('td');if(v&&v.pill){td.append(el('span','pill '+v.pill,v.t));}else if(ci===0&&r.click){const b=el('button','link',String(v));b.onclick=e=>{e.stopPropagation();r.click();};td.append(b);}else td.textContent=String(v);tr.append(td);});if(r.click)tr.onclick=r.click;tb.append(tr);});
 }
 
 // ---------- sign in: password, then a 6-digit code from an authenticator app (2-step verification) ----------
@@ -152,12 +157,14 @@ async function mfaEnrollView(){
 // Sign out automatically after a period without activity (ADMIN_IDLE_MINUTES in config.js).
 const IDLE_MIN=Math.max(1,+(PA.C.ADMIN_IDLE_MINUTES)||30);let lastAct=Date.now(),idleT=null;
 ['pointerdown','keydown','wheel','touchstart','scroll'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now();},{passive:true,capture:true}));
+let warnedIdle=false;
 function armIdle(){
   clearInterval(idleT);lastAct=Date.now();
   idleT=setInterval(async()=>{
     const left=IDLE_MIN*60000-(Date.now()-lastAct);
     if(left<=0){clearInterval(idleT);clearInterval(timer);await sb.auth.signOut();loginView('Signed out after '+IDLE_MIN+' minutes without activity.');}
-    else if(left<60000)toast('No activity: signing out in '+Math.ceil(left/1000)+' s. Move the mouse to stay signed in.');
+    else if(left<60000){if(!warnedIdle){warnedIdle=true;toast('No activity: you will be signed out in 1 minute. Press any key, tap or move the mouse to stay signed in.');}}
+    else warnedIdle=false;
   },5000);
 }
 async function start(){
@@ -192,7 +199,7 @@ function shell(){
    <div id="seed"></div>
    <div class="kpis" id="kpis"></div>
    <div class="two">
-    <div class="card"><div class="row" style="justify-content:space-between"><h2>Selected category</h2><select id="cat"></select></div><div class="cv"><canvas id="c1"></canvas></div></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h2>Selected category</h2><select id="cat" aria-label="Selected category"></select></div><div class="cv"><canvas id="c1"></canvas></div></div>
     <div class="card"><h2>Share of votes</h2><div class="cv"><canvas id="c2"></canvas></div></div>
    </div>
    <div class="card"><h2>Votes over time</h2><div class="cv"><canvas id="c3"></canvas></div></div>
@@ -201,12 +208,12 @@ function shell(){
     <div class="card"><h2>How many categories each voter finished</h2><div class="cv"><canvas id="c8"></canvas></div></div>
    </div>
    <div class="card"><h2>Votes per category</h2><div class="cv" id="c4box"><canvas id="c4"></canvas></div></div>
-   <div class="card"><div class="row" style="justify-content:space-between"><h2>All categories (click a row)</h2><input id="q" placeholder="Search category…"></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h2>All categories (click a row)</h2><input id="q" placeholder="Search category…" aria-label="Search categories"></div>
     <div class="scroll"><table><thead><tr><th>Category</th><th>Leader</th><th>Votes</th><th>Share</th><th>Lead</th><th>Total</th></tr></thead><tbody id="tb"></tbody></table></div></div>
   </section>
 
   <section class="tab" id="t-races">
-   <div class="card row"><span>Call a race <b>CLOSE</b> when the leader is ahead by less than</span><input id="thr" type="number" value="5" min="0" max="100" style="width:80px"><span>% of votes in that category</span></div>
+   <div class="card row"><span>Call a race <b>CLOSE</b> when the leader is ahead by less than</span><input id="thr" type="number" aria-label="Close race threshold in percent" value="5" min="0" max="100" style="width:80px"><span>% of votes in that category</span></div>
    <div class="two">
     <div class="card"><h2>Closest races (lead %)</h2><div class="cv"><canvas id="c5"></canvas></div></div>
     <div class="card"><h2>Games winning several categories</h2><div class="cv"><canvas id="c6"></canvas></div></div>
@@ -245,8 +252,8 @@ function shell(){
 
   <section class="tab" id="t-mod">
    <div class="card"><h2>Delete votes (spam / testing)</h2>
-    <div class="row"><select id="mscope"><option value="all">All votes</option><option value="category">One category</option><option value="nominee">One nominee</option><option value="invalid">Invalid votes only</option></select>
-    <select id="mtarget"></select></div><br>
+    <div class="row"><select id="mscope" aria-label="Which votes to delete"><option value="all">All votes</option><option value="category">One category</option><option value="nominee">One nominee</option><option value="invalid">Invalid votes only</option></select>
+    <select id="mtarget" aria-label="Category or nominee"></select></div><br>
     <div class="row"><input id="mconf" placeholder='Type DELETE to confirm'><button class="red" id="mdel">Delete votes</button></div>
     <p class="note">This cannot be undone. Use "All votes" after your testing, before you share the link.</p><p id="mres"></p></div>
    <div class="card"><h2>Retention: delete all voter data</h2>
@@ -257,25 +264,25 @@ function shell(){
   <section class="tab" id="t-set">
    <div class="card"><h2>Voting switches</h2><p id="phase"></p>
     <label class="chk" style="font-size:16px;color:var(--text)"><input type="checkbox" id="pz"> Pause voting for everyone (fans see "Voting is paused")</label>
-    <br><label class="chk" style="font-size:16px;color:var(--text);margin-top:10px"><input type="checkbox" id="pe"> Predictions game on (🔮 buttons, leaderboard, Fortune Teller badge)</label></div>
+    <br><label class="chk" style="font-size:16px;color:var(--text);margin-top:10px"><input type="checkbox" id="pe"> Predictions game on (Predict buttons, leaderboard, Fortune Teller badge)</label></div>
    <div class="card"><h2>Discord milestone alerts</h2>
     <p class="note">Get a message in your Discord channel when the number of voters hits a milestone. In Discord: Server Settings → Integrations → Webhooks → New Webhook → pick a channel → Copy Webhook URL. The URL is stored privately and can never be read back by the website.</p>
     <div class="row"><input id="dcw" type="password" placeholder="https://discord.com/api/webhooks/..." style="flex:1;min-width:240px"></div><br>
-    <div class="row">Milestones (voters): <input id="dcm" placeholder="10, 25, 50, 100, 250" style="flex:1;min-width:200px"><label class="chk"><input type="checkbox" id="dcen"> alerts on</label></div><br>
+    <div class="row"><label for="dcm">Milestones (voters):</label> <input id="dcm" placeholder="10, 25, 50, 100, 250" style="flex:1;min-width:200px"><label class="chk"><input type="checkbox" id="dcen"> alerts on</label></div><br>
     <div class="row"><button id="dcsave" class="gold">Save</button><button id="dctest">Send test message</button><button id="dcreset">Re-announce from the start</button><button id="dcrm" class="red">Remove webhook</button></div>
     <p id="dcst" class="note"></p></div>
    <div class="card"><h2>Announcement banner</h2><p class="note">Shown at the top of the home page. Leave empty to hide it.</p>
     <div class="row"><input id="ann" placeholder="e.g. Voting closes Sunday 11:59 PM!" style="flex:1;min-width:220px"><button id="annsv" class="gold">Save</button><button id="anncl">Clear</button></div></div>
    <div class="card"><h2>Event dates</h2>
-    <div class="row">Voting closes <input type="datetime-local" id="ends"></div><br>
-    <div class="row">Results reveal <input type="datetime-local" id="rev"></div><br>
+    <label class="row">Voting closes <input type="datetime-local" id="ends"></label><br>
+    <label class="row">Results reveal <input type="datetime-local" id="rev"></label><br>
     <div class="row"><button id="sv" class="gold">Save dates</button><button id="now">Reveal results now</button><button id="cl">Close voting now</button></div>
     <p id="cfgmsg" class="note"></p></div>
   </section>`;
   [['rf','refresh'],['bk','download'],['csv','download'],['out','logout'],['syncpics','refresh'],['vrand','shuffle'],['vcsv','download'],['xzip','download'],['xppt','download']].forEach(([id,ic])=>{const b=$(id);if(b)b.prepend(icon(ic));});
-  const tb=$('tabs');tb.setAttribute('role','tablist');
+  const tb=$('tabs');tb.setAttribute('aria-label','Sections');
   [['overview','Overview','chart'],['races','Races & Wins','activity'],['voters','Voters','users'],['export','Winners export','image'],['collabs','Collabs','handshake'],['editor','Nominees & Categories','list'],['mod','Moderation','shield'],['set','Settings','sliders']].forEach(([k,l,ic])=>{
-    const b=withIcon('button',k===tab?'on':'',ic,l);b.setAttribute('role','tab');b.dataset.k=k;b.onclick=()=>show(k);tb.append(b);});
+    const b=withIcon('button',k===tab?'on':'',ic,l);b.dataset.k=k;b.onclick=()=>show(k);tb.append(b);});
   show(tab);
   $('rf').onclick=()=>refresh({editor:true});$('csv').onclick=csv;
   $('out').onclick=async()=>{clearInterval(timer);await sb.auth.signOut();loginView();};
@@ -301,12 +308,12 @@ function shell(){
   $('pz').onchange=e=>saveCfg({paused:e.target.checked});
   $('pe').onchange=e=>saveCfg({predictions_enabled:e.target.checked});
   $('sv').onclick=()=>saveCfg({voting_ends:iso($('ends').value),reveal_at:iso($('rev').value)});
-  $('now').onclick=()=>saveCfg({reveal_at:new Date().toISOString()});
-  $('cl').onclick=()=>saveCfg({voting_ends:new Date().toISOString()});
+  $('now').onclick=()=>{if(confirm('Reveal all results to everyone right now? Fans will see the winners immediately.'))saveCfg({reveal_at:new Date().toISOString()});};
+  $('cl').onclick=()=>{if(confirm('Close voting for everyone right now? Fans can no longer vote or change votes.'))saveCfg({voting_ends:new Date().toISOString()});};
 }
 function show(k){
   tab=k;
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.k===k);b.setAttribute('aria-pressed',String(b.dataset.k===k));});
   document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+k));
   Object.values(charts).forEach(c=>c.resize());
 }
@@ -337,7 +344,7 @@ async function refresh(o){
   toast('Updated '+new Date().toLocaleTimeString());
   seedBox();kpis();selCharts();timeChart();hourlyChart();completionChart();partChart();overviewTable();races();voters();exportTable();modTargets();cfgView();alertsLoad();
   if(o.editor){editor();collabsEditor();}
-  limitInputs();
+  limitInputs();labelInputs();
 }
 async function db(p,msg){
   const r=await p;
@@ -349,7 +356,7 @@ async function db(p,msg){
 function seedBox(){
   const b=$('seed');b.innerHTML='';
   if(CATS.length)return;
-  const c=el('div','card');c.append(el('h2',0,'No categories in the database yet'),el('p','note','Click once to load the starter list (45 categories). You can edit all of it afterwards in the "Nominees & Categories" tab.'));
+  const c=el('div','card');c.append(el('h2',0,'No categories in the database yet'),el('p','note','Click once to load the starter list ('+DEFAULTS.length+' categories). You can edit all of it afterwards in the "Nominees & Categories" tab.'));
   const btn=el('button','gold','Import default list');btn.onclick=async()=>{
     btn.disabled=true;
     let r=await sb.from('categories').insert(DEFAULTS.map((x,i)=>({id:x.id,name:x.name,sort:i+1})));
@@ -488,6 +495,7 @@ async function syncPics(){                         // fill missing pictures, lin
   toast(n?'Copied '+n+' missing details.':'Everything already matches.');
   await refresh({editor:true});
 }
+function mv(ic,label){const b=el('button','sm icon');b.append(icon(ic));b.setAttribute('aria-label',label);b.title=label;return b;}
 function chk(label,val){const l=el('label','chk');const i=el('input');i.type='checkbox';i.checked=!!val;l.append(i,label);return {l,i};}
 function editor(){
   const root=$('editor');root.innerHTML='';
@@ -497,11 +505,11 @@ function editor(){
     d.append(el('summary',0,c.name+(c.hidden?'  · HIDDEN':'')+(c.closed?'  · CLOSED':'')+'  ('+c.noms.length+' nominees)'));
     const body=el('div','body');
     const r=el('div','erow');
-    const nm=el('input');nm.type='text';nm.value=c.name;
+    const nm=el('input');nm.type='text';nm.value=c.name;nm.dataset.label='Category name';
     const hid=chk('Hidden',c.hidden),clo=chk('Closed',c.closed);
     const sv=el('button','sm gold','Save');sv.onclick=()=>db(sb.from('categories').update({name:nm.value.trim(),hidden:hid.i.checked,closed:clo.i.checked}).eq('id',c.id));
-    const up=el('button','sm','↑');up.onclick=()=>swap('categories',c,CATS[ci-1]);
-    const dn=el('button','sm','↓');dn.onclick=()=>swap('categories',c,CATS[ci+1]);
+    const up=mv('up','Move '+c.name+' up');up.onclick=()=>swap('categories',c,CATS[ci-1]);
+    const dn=mv('down','Move '+c.name+' down');dn.onclick=()=>swap('categories',c,CATS[ci+1]);
     const del=el('button','sm red','Delete category');del.onclick=async()=>{
       if(!confirm('Delete "'+c.name+'", its nominees and all its votes?'))return;
       await sb.rpc('admin_delete_votes',{scope:'category',target:c.id});
@@ -521,8 +529,8 @@ function editor(){
           saveNominee(n,{name:name.value,img:url.value,link:lk.value,desc:ds.value},'Picture saved');}
         catch(e){toast('Upload failed: '+(e.message||e));}};
       const s2=el('button','sm gold','Save');s2.onclick=()=>{if(!url.value.trim()&&n.img){sb.from('nominees').update({name:name.value.trim(),image_url:null,link_url:lk.value.trim()||null,description:ds.value.trim()||null}).eq('id',n.id).then(r=>{toast(r.error?'Error: '+dbErr(r.error):'Picture removed from this nominee');refresh({editor:true});});}else saveNominee(n,{name:name.value,img:url.value,link:lk.value,desc:ds.value},'Saved');};
-      const u2=el('button','sm','↑');u2.onclick=()=>swap('nominees',n,c.noms[ni-1]);
-      const d2=el('button','sm','↓');d2.onclick=()=>swap('nominees',n,c.noms[ni+1]);
+      const u2=mv('up','Move '+n.name+' up');u2.onclick=()=>swap('nominees',n,c.noms[ni-1]);
+      const d2=mv('down','Move '+n.name+' down');d2.onclick=()=>swap('nominees',n,c.noms[ni+1]);
       const x=el('button','sm red','Delete');x.onclick=async()=>{
         if(!confirm('Delete nominee "'+n.name+'" and its votes?'))return;
         await sb.rpc('admin_delete_votes',{scope:'nominee',target:n.id});
@@ -583,8 +591,8 @@ function collabsEditor(){
   COLLABS.forEach((c,i)=>{
     const row=el('div','nom');
     const th=el('img','thumb');th.alt='';th.style.cssText='width:44px;height:44px;border-radius:50%';if(c.icon_url)th.src=c.icon_url;
-    const name=el('input','nm');name.type='text';name.value=c.name;
-    const url=el('input','u');url.type='text';url.value=c.url;
+    const name=el('input','nm');name.type='text';name.value=c.name;name.dataset.label='Channel name';
+    const url=el('input','u');url.type='text';url.value=c.url;url.dataset.label='Channel link';
     const ic=el('input','u');ic.type='text';ic.value=c.icon_url||'';ic.placeholder='Icon image link';
     const file=el('input');file.type='file';file.accept='image/*';file.style.display='none';
     const upl=el('button','sm','Upload icon');upl.onclick=()=>file.click();
@@ -593,8 +601,8 @@ function collabsEditor(){
         db(sb.from('collabs').update({name:name.value.trim(),url:url.value.trim(),icon_url:ic.value}).eq('id',c.id),'Icon saved');}
       catch(e){toast('Upload failed: '+(e.message||e));}};
     const sv=el('button','sm gold','Save');sv.onclick=()=>db(sb.from('collabs').update({name:name.value.trim(),url:url.value.trim(),icon_url:ic.value.trim()||null}).eq('id',c.id));
-    const up=el('button','sm','↑');up.onclick=()=>swap('collabs',c,COLLABS[i-1]);
-    const dn=el('button','sm','↓');dn.onclick=()=>swap('collabs',c,COLLABS[i+1]);
+    const up=mv('up','Move '+c.name+' up');up.onclick=()=>swap('collabs',c,COLLABS[i-1]);
+    const dn=mv('down','Move '+c.name+' down');dn.onclick=()=>swap('collabs',c,COLLABS[i+1]);
     const del=el('button','sm red','Remove');del.onclick=()=>{if(confirm('Remove "'+c.name+'"?'))db(sb.from('collabs').delete().eq('id',c.id),'Removed');};
     row.append(th,name,url,ic,file,upl,sv,up,dn,del);root.append(row);
   });
@@ -717,7 +725,7 @@ const loc=i=>{const d=new Date(i);return new Date(d-d.getTimezoneOffset()*6e4).t
 function cfgView(){
   if(!cfg)return;
   $('ends').value=loc(cfg.voting_ends);$('rev').value=loc(cfg.reveal_at);$('pz').checked=!!cfg.paused;$('pe').checked=cfg.predictions_enabled!==false;$('ann').value=cfg.announcement||'';
-  const n=Date.now(),p=n<new Date(cfg.voting_ends)?(cfg.paused?'Voting is PAUSED':'Voting is OPEN'):n<new Date(cfg.reveal_at)?'Voting CLOSED, results hidden':'Results are LIVE';
+  const n=Date.now(),p=n<new Date(cfg.voting_ends)?(cfg.paused?'Voting is paused':'Voting is open'):n<new Date(cfg.reveal_at)?'Voting is closed, results hidden':'Results are live';
   $('phase').textContent='';$('phase').append(el('span','pill',p));
 }
 async function saveCfg(u){
