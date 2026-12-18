@@ -243,6 +243,11 @@ function shell(){
   </section>
 
   <section class="tab" id="t-export">
+   <div class="card livecard"><h2>Live reveal on stream (#last → #1 Game of the Year)</h2>
+    <p class="note">Opens the OBS overlay in a new window, counting down from the last category to Game of the Year. Because you are signed in here, it shows the real winners even while <b>Show results</b> is off, so fans can't see them early. Controls: click / Space / → next · ← back · R reload. If the window is refreshed it continues where it was.</p>
+    <div class="row"><button class="gold" id="ovstart">Start reveal from the last category</button><button id="ovcopy">Copy OBS link</button></div>
+    <p class="note">OBS: use <b>Window Capture</b> on the overlay window (press F11 for full screen). A <b>Browser Source</b> cannot see your admin sign-in, so it only works after you turn <b>Show results</b> on.</p>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Category</th><th>Winner</th><th></th></tr></thead><tbody id="ovtb"></tbody></table></div><p id="ovmsg" class="note"></p></div>
    <div class="card"><h2>Winners graphics for your video</h2>
     <p class="note">Makes a 1920×1080 card for every category that has votes: category, winner picture, winner name, percentage and runner-ups. Cards are in reveal order (Game of the Year last). You can export before the public reveal. Pictures from other websites may not load; pictures you uploaded in the admin always do.</p>
     <div class="row"><button class="gold" id="xzip">Download all PNGs (ZIP)</button><button id="xppt">Download PowerPoint (.pptx)</button></div>
@@ -677,6 +682,19 @@ function exportTable(){
     b.onclick=async()=>{b.disabled=true;try{dl(await toBlob(await drawCard(c)),c.id+'.png');}catch(e){toast('Could not make the card: '+e.message);}b.disabled=false;};
     td.append(b);tr.append(td);tb.append(tr);});
   if(!tb.children.length){const tr=el('tr');tr.append(el('td',0,'No votes yet.'));tb.append(tr);}
+  revealTable();
+}
+// Live reveal: same numbering as the home page (visible categories in order), shown last -> first.
+const overlayUrl=n=>'overlay.html?bg=1&start='+n;
+function openOverlay(n){window.open(overlayUrl(n),'phantom-overlay','popup,width=1280,height=720');}
+function revealTable(){
+  const tb=$('ovtb');if(!tb)return;tb.innerHTML='';
+  const vis=CATS.filter(c=>!c.hidden);
+  [...vis].reverse().forEach(c=>{const n=vis.indexOf(c)+1,s=standing(c),tr=el('tr');
+    tr.append(el('td',0,'#'+String(n).padStart(2,'0')),el('td',0,c.name),el('td',0,s.total?(s.tie?s.leaders.map(x=>x.name).join(' / ')+' (tie)':s.leaders[0].name):'No votes'));
+    const td=el('td'),b=el('button','sm','Start here');b.onclick=()=>openOverlay(n);td.append(b);tr.append(td);tb.append(tr);});
+  $('ovstart').onclick=()=>openOverlay(vis.length);
+  $('ovcopy').onclick=async()=>{const u=new URL('overlay.html?start='+vis.length,location.href).href;try{await navigator.clipboard.writeText(u);$('ovmsg').textContent='Copied: '+u;}catch(e){$('ovmsg').textContent=u;}};
 }
 async function exportCards(kind){
   const list=exportList().reverse();   // reveal order: Game of the Year last
